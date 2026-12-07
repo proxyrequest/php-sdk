@@ -36,7 +36,6 @@ docs/Model/AvailabilityResponse.md
 docs/Model/BandwidthPlan.md
 docs/Model/BandwidthPurchase.md
 docs/Model/BlankEnum.md
-docs/Model/CartLine.md
 docs/Model/CartLineRequest.md
 docs/Model/CatalogOffer.md
 docs/Model/CatalogPage.md
@@ -50,6 +49,7 @@ docs/Model/ConnectionRecord.md
 docs/Model/ConnectionsResponse.md
 docs/Model/Continent.md
 docs/Model/Country.md
+docs/Model/CountryRetailPrice.md
 docs/Model/Coupon.md
 docs/Model/CouponCalculatePriceRequest.md
 docs/Model/CouponCreateRequest.md
@@ -94,6 +94,9 @@ docs/Model/InvoiceShort.md
 docs/Model/InvoiceStatusEnum.md
 docs/Model/InvoiceTypeEnum.md
 docs/Model/InvoicesCreate502Response.md
+docs/Model/IspCartGroupRequest.md
+docs/Model/IspCartPurchaseRequest.md
+docs/Model/IspCartReservation.md
 docs/Model/KindEnum.md
 docs/Model/KycProviderEnum.md
 docs/Model/LanguageEnum.md
@@ -189,6 +192,7 @@ docs/Model/PurchaseGroup.md
 docs/Model/PurchaseMutationRequest.md
 docs/Model/PurchaseQuoteResponse.md
 docs/Model/PurchaseResponse.md
+docs/Model/QuotedCartLine.md
 docs/Model/ReasonEnum.md
 docs/Model/RecoverPasswordRequest.md
 docs/Model/Region.md
@@ -203,6 +207,7 @@ docs/Model/RentalDetailInvoice.md
 docs/Model/RentalDetailTerm.md
 docs/Model/RentalGateway.md
 docs/Model/RentalGatewayProtocolEnum.md
+docs/Model/RentalPriceTier.md
 docs/Model/RentalQuote.md
 docs/Model/RentalTermOption.md
 docs/Model/ReplacementItem.md
@@ -285,7 +290,6 @@ src/Dto/AvailabilityResponse.php
 src/Dto/BandwidthPlan.php
 src/Dto/BandwidthPurchase.php
 src/Dto/BlankEnum.php
-src/Dto/CartLine.php
 src/Dto/CartLineRequest.php
 src/Dto/CatalogOffer.php
 src/Dto/CatalogPage.php
@@ -299,6 +303,7 @@ src/Dto/ConnectionRecord.php
 src/Dto/ConnectionsResponse.php
 src/Dto/Continent.php
 src/Dto/Country.php
+src/Dto/CountryRetailPrice.php
 src/Dto/Coupon.php
 src/Dto/CouponCalculatePriceRequest.php
 src/Dto/CouponCreateRequest.php
@@ -343,6 +348,9 @@ src/Dto/InvoiceShort.php
 src/Dto/InvoiceStatusEnum.php
 src/Dto/InvoiceTypeEnum.php
 src/Dto/InvoicesCreate502Response.php
+src/Dto/IspCartGroupRequest.php
+src/Dto/IspCartPurchaseRequest.php
+src/Dto/IspCartReservation.php
 src/Dto/KindEnum.php
 src/Dto/KycProviderEnum.php
 src/Dto/LanguageEnum.php
@@ -439,6 +447,7 @@ src/Dto/PurchaseGroup.php
 src/Dto/PurchaseMutationRequest.php
 src/Dto/PurchaseQuoteResponse.php
 src/Dto/PurchaseResponse.php
+src/Dto/QuotedCartLine.php
 src/Dto/ReasonEnum.php
 src/Dto/RecoverPasswordRequest.php
 src/Dto/Region.php
@@ -453,6 +462,7 @@ src/Dto/RentalDetailInvoice.php
 src/Dto/RentalDetailTerm.php
 src/Dto/RentalGateway.php
 src/Dto/RentalGatewayProtocolEnum.php
+src/Dto/RentalPriceTier.php
 src/Dto/RentalQuote.php
 src/Dto/RentalTermOption.php
 src/Dto/ReplacementItem.php

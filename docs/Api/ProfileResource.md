@@ -699,7 +699,7 @@ try {
 ## `setupTwoFactor()`
 
 ```php
-setupTwoFactor($twoFactorSetupRequestRequest, $acceptLanguage, $xImpersonateUser): \ProxyRequest\Dto\TwoFactorSetupResponse
+setupTwoFactor($acceptLanguage, $xImpersonateUser, $twoFactorSetupRequestRequest): \ProxyRequest\Dto\TwoFactorSetupResponse
 ```
 
 Manage two-factor authentication
@@ -728,12 +728,12 @@ $apiInstance = new ProxyRequest\Api\ProfileResource(
     new GuzzleHttp\Client(),
     $config
 );
-$twoFactorSetupRequestRequest = {"password":"Correct-Horse-Battery-Staple-42","credential":"credential","code":"us","confirmed":true}; // \ProxyRequest\Dto\TwoFactorSetupRequestRequest
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
+$twoFactorSetupRequestRequest = {"password":"Correct-Horse-Battery-Staple-42","credential":"credential","code":"us","confirmed":true}; // \ProxyRequest\Dto\TwoFactorSetupRequestRequest
 
 try {
-    $result = $apiInstance->setupTwoFactor($twoFactorSetupRequestRequest, $acceptLanguage, $xImpersonateUser);
+    $result = $apiInstance->setupTwoFactor($acceptLanguage, $xImpersonateUser, $twoFactorSetupRequestRequest);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProfileResource->setupTwoFactor: ', $e->getMessage(), PHP_EOL;
@@ -744,9 +744,9 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **twoFactorSetupRequestRequest** | [**\ProxyRequest\Dto\TwoFactorSetupRequestRequest**](../Model/TwoFactorSetupRequestRequest.md)|  | |
 | **acceptLanguage** | **string**| Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. | [optional] [default to &#39;en&#39;] |
 | **xImpersonateUser** | **string**| Act as this reseller for this request only. Requires a superuser Static API key. | [optional] |
+| **twoFactorSetupRequestRequest** | [**\ProxyRequest\Dto\TwoFactorSetupRequestRequest**](../Model/TwoFactorSetupRequestRequest.md)|  | [optional] |
 
 ### Return type
 

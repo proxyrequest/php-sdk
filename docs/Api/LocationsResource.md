@@ -762,7 +762,7 @@ try {
 ## `listIsps()`
 
 ```php
-listIsps($packageId, $code, $countryCode, $limit, maxCount: $maxCount, minCount: $minCount, $name, $offset, $ordering, $search, $acceptLanguage, $xImpersonateUser): \ProxyRequest\Dto\PaginatedISPList
+listIsps($packageId, $code, $countryCode, $limit, $name, $offset, $ordering, $search, $acceptLanguage, $xImpersonateUser, maxCount: $maxCount, minCount: $minCount): \ProxyRequest\Dto\PaginatedISPList
 ```
 
 List available internet service providers
@@ -805,7 +805,7 @@ $acceptLanguage = de; // string | Preferred language for human-readable API erro
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
 
 try {
-    $result = $apiInstance->listIsps($packageId, $code, $countryCode, $limit, maxCount: $maxCount, minCount: $minCount, $name, $offset, $ordering, $search, $acceptLanguage, $xImpersonateUser);
+    $result = $apiInstance->listIsps($packageId, $code, $countryCode, $limit, $name, $offset, $ordering, $search, $acceptLanguage, $xImpersonateUser, maxCount: $maxCount, minCount: $minCount);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LocationsResource->listIsps: ', $e->getMessage(), PHP_EOL;

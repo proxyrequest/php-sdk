@@ -58,7 +58,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
      */
     protected static $openAPITypes = [
         'currency' => 'string',
-        'available' => 'int',
         'terms' => '\ProxyRequest\Dto\RentalTermOption[]',
         'countries' => '\ProxyRequest\Dto\LocationOption[]',
         'regions' => '\ProxyRequest\Dto\LocationOption[]',
@@ -75,7 +74,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
      */
     protected static $openAPIFormats = [
         'currency' => null,
-        'available' => null,
         'terms' => null,
         'countries' => null,
         'regions' => null,
@@ -90,7 +88,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
      */
     protected static array $openAPINullables = [
         'currency' => false,
-        'available' => false,
         'terms' => false,
         'countries' => false,
         'regions' => false,
@@ -185,7 +182,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
      */
     protected static $attributeMap = [
         'currency' => 'currency',
-        'available' => 'available',
         'terms' => 'terms',
         'countries' => 'countries',
         'regions' => 'regions',
@@ -200,7 +196,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
      */
     protected static $setters = [
         'currency' => 'setCurrency',
-        'available' => 'setAvailable',
         'terms' => 'setTerms',
         'countries' => 'setCountries',
         'regions' => 'setRegions',
@@ -215,7 +210,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
      */
     protected static $getters = [
         'currency' => 'getCurrency',
-        'available' => 'getAvailable',
         'terms' => 'getTerms',
         'countries' => 'getCountries',
         'regions' => 'getRegions',
@@ -281,7 +275,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
     public function __construct(?array $data = null)
     {
         $this->setIfExists('currency', $data ?? [], null);
-        $this->setIfExists('available', $data ?? [], null);
         $this->setIfExists('terms', $data ?? [], null);
         $this->setIfExists('countries', $data ?? [], null);
         $this->setIfExists('regions', $data ?? [], null);
@@ -319,13 +312,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
         if ($this->container['currency'] === null) {
             $invalidProperties[] = "'currency' can't be null";
         }
-        if ($this->container['available'] === null) {
-            $invalidProperties[] = "'available' can't be null";
-        }
-        if (($this->container['available'] < 0)) {
-            $invalidProperties[] = "invalid value for 'available', must be bigger than or equal to 0.";
-        }
-
         if ($this->container['terms'] === null) {
             $invalidProperties[] = "'terms' can't be null";
         }
@@ -379,38 +365,6 @@ class AvailabilityResponse extends \ProxyRequest\Support\AdditionalProperties im
             throw new \InvalidArgumentException('non-nullable currency cannot be null');
         }
         $this->container['currency'] = $currency;
-
-        return $this;
-    }
-
-    /**
-     * Gets available
-     *
-     * @return int
-     */
-    public function getAvailable()
-    {
-        return $this->container['available'];
-    }
-
-    /**
-     * Sets available
-     *
-     * @param int $available available
-     *
-     * @return self
-     */
-    public function setAvailable($available)
-    {
-        if (is_null($available)) {
-            throw new \InvalidArgumentException('non-nullable available cannot be null');
-        }
-
-        if (($available < 0)) {
-            throw new \InvalidArgumentException('invalid value for $available when calling AvailabilityResponse., must be bigger than or equal to 0.');
-        }
-
-        $this->container['available'] = $available;
 
         return $this;
     }

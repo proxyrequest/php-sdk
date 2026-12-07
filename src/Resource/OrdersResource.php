@@ -139,6 +139,11 @@ class OrdersResource
             'application/x-www-form-urlencoded',
             'multipart/form-data',
         ],
+        'reserveIspCart' => [
+            'application/json',
+            'application/x-www-form-urlencoded',
+            'multipart/form-data',
+        ],
         'resetPassword' => [
             'application/json',
             'application/x-www-form-urlencoded',
@@ -4159,6 +4164,230 @@ class OrdersResource
                 $httpBody = \ProxyRequest\Support\Json::encode(ObjectSerializer::sanitizeForSerialization($purchaseMutationRequest));
             } else {
                 $httpBody = $purchaseMutationRequest;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \ProxyRequest\Support\Json::encode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation reserveIspCart
+     *
+     * Reserve an ISP cart
+     *
+     * @param  \ProxyRequest\Dto\IspCartPurchaseRequest $ispCartPurchaseRequest ispCartPurchaseRequest (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
+     * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
+     * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reserveIspCart'] to see the possible values for this operation
+     *
+     * @throws \ProxyRequest\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ProxyRequest\Dto\IspCartReservation|\ProxyRequest\Dto\StaticMutationError|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response
+     */
+    public function reserveIspCart($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)
+    {
+        list($response) = $this->reserveIspCartWithHttpInfo($ispCartPurchaseRequest, $idempotencyKey, $acceptLanguage, $contentType, $impersonateUserId);
+        return $response;
+    }
+
+    /**
+     * Operation reserveIspCartWithResponse
+     *
+     * @return \ProxyRequest\ApiResponse
+     */
+    public function reserveIspCartWithResponse($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null): \ProxyRequest\ApiResponse
+    {
+        return \ProxyRequest\ApiResponse::fromHttpInfo($this->reserveIspCartWithHttpInfo($ispCartPurchaseRequest, $idempotencyKey, $acceptLanguage, $contentType, $impersonateUserId));
+    }
+
+    /**
+     * Operation reserveIspCartWithHttpInfo
+     *
+     * Reserve an ISP cart
+     *
+     * @param  \ProxyRequest\Dto\IspCartPurchaseRequest $ispCartPurchaseRequest (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
+     * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
+     * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reserveIspCart'] to see the possible values for this operation
+     *
+     * @throws \ProxyRequest\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ProxyRequest\Dto\IspCartReservation|\ProxyRequest\Dto\StaticMutationError|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function reserveIspCartWithHttpInfo($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)
+    {
+        $request = $this->reserveIspCartRequest($ispCartPurchaseRequest, $idempotencyKey, $acceptLanguage, $contentType, $impersonateUserId);
+        return \ProxyRequest\Support\ResponseHandler::send($this->client, $request, $this->createHttpClientOption(), array (
+  201 => '\\ProxyRequest\\Dto\\IspCartReservation',
+));
+    }
+
+    /**
+     * Operation reserveIspCartAsync
+     *
+     * Reserve an ISP cart
+     *
+     * @param  \ProxyRequest\Dto\IspCartPurchaseRequest $ispCartPurchaseRequest (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
+     * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
+     * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reserveIspCart'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function reserveIspCartAsync($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)
+    {
+        return $this->reserveIspCartAsyncWithHttpInfo($ispCartPurchaseRequest, $idempotencyKey, $acceptLanguage, $contentType, $impersonateUserId)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation reserveIspCartAsyncWithHttpInfo
+     *
+     * Reserve an ISP cart
+     *
+     * @param  \ProxyRequest\Dto\IspCartPurchaseRequest $ispCartPurchaseRequest (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
+     * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
+     * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reserveIspCart'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function reserveIspCartAsyncWithHttpInfo($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)
+    {
+        $request = $this->reserveIspCartRequest($ispCartPurchaseRequest, $idempotencyKey, $acceptLanguage, $contentType, $impersonateUserId);
+        return \ProxyRequest\Support\ResponseHandler::sendAsync($this->client, $request, $this->createHttpClientOption(), array (
+  201 => '\\ProxyRequest\\Dto\\IspCartReservation',
+));
+    }
+
+    /**
+     * Create request for operation 'reserveIspCart'
+     *
+     * @param  \ProxyRequest\Dto\IspCartPurchaseRequest $ispCartPurchaseRequest (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
+     * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
+     * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['reserveIspCart'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function reserveIspCartRequest($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)
+    {
+
+        // verify the required parameter 'ispCartPurchaseRequest' is set
+        if ($ispCartPurchaseRequest === null || (is_array($ispCartPurchaseRequest) && count($ispCartPurchaseRequest) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $ispCartPurchaseRequest when calling reserveIspCart'
+            );
+        }
+
+        if ($idempotencyKey !== null && strlen($idempotencyKey) > 128) {
+            throw new \InvalidArgumentException('invalid length for "$idempotencyKey" when calling OrdersResource.reserveIspCart, must be smaller than or equal to 128.');
+        }
+        if ($idempotencyKey !== null && strlen($idempotencyKey) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotencyKey" when calling OrdersResource.reserveIspCart, must be bigger than or equal to 1.');
+        }
+
+
+
+
+        $resourcePath = '/orders/isp-cart/purchase';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotencyKey !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotencyKey);
+        }
+        // header params
+        if ($acceptLanguage !== null) {
+            $headerParams['Accept-Language'] = ObjectSerializer::toHeaderValue($acceptLanguage);
+        }
+        // header params
+        if ($impersonateUserId !== null) {
+            $headerParams['X-Impersonate-User'] = ObjectSerializer::toHeaderValue($impersonateUserId);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($ispCartPurchaseRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \ProxyRequest\Support\Json::encode(ObjectSerializer::sanitizeForSerialization($ispCartPurchaseRequest));
+            } else {
+                $httpBody = $ispCartPurchaseRequest;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**countryPrices** | [**\ProxyRequest\Dto\CountryRetailPrice[]**](CountryRetailPrice.md) |  | [optional]
 **id** | **string** |  |
 **name** | **string** |  |
 **durationKind** | [**\ProxyRequest\Dto\DurationKindEnum**](DurationKindEnum.md) |  |

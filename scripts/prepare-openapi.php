@@ -77,7 +77,8 @@ foreach ($document->paths as $path => $item) {
         if (isset($legacyMfaModels[$id])) {
             [$requestModel, $responseModel] = $legacyMfaModels[$id];
             if (null !== $requestModel) {
-                $item->{$method}->requestBody->required = true;
+                // The released setup method takes the language before its optional body.
+                $item->{$method}->requestBody->required = 'profile_2fa_setup_create' !== $id;
                 foreach ($item->{$method}->requestBody->content as $variant) {
                     $variant->schema->{'$ref'} = '#/components/schemas/' . $requestModel;
                 }

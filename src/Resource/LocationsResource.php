@@ -3023,9 +3023,9 @@ class LocationsResource
      * @throws \InvalidArgumentException
      * @return \ProxyRequest\Dto\PaginatedISPList|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response
      */
-    public function listIsps($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)
+    public function listIsps($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)
     {
-        list($response) = $this->listIspsWithHttpInfo($packageId, $code, $countryCode, $limit, $maxCount, $minCount, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId);
+        list($response) = $this->listIspsWithHttpInfo($packageId, $code, $countryCode, $limit, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId, $maxCount, $minCount);
         return $response;
     }
 
@@ -3034,9 +3034,9 @@ class LocationsResource
      *
      * @return \ProxyRequest\ApiResponse
      */
-    public function listIspsWithResponse($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null): \ProxyRequest\ApiResponse
+    public function listIspsWithResponse($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null): \ProxyRequest\ApiResponse
     {
-        return \ProxyRequest\ApiResponse::fromHttpInfo($this->listIspsWithHttpInfo($packageId, $code, $countryCode, $limit, $maxCount, $minCount, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId));
+        return \ProxyRequest\ApiResponse::fromHttpInfo($this->listIspsWithHttpInfo($packageId, $code, $countryCode, $limit, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId, $maxCount, $minCount));
     }
 
     /**
@@ -3062,9 +3062,9 @@ class LocationsResource
      * @throws \InvalidArgumentException
      * @return array of \ProxyRequest\Dto\PaginatedISPList|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listIspsWithHttpInfo($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)
+    public function listIspsWithHttpInfo($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)
     {
-        $request = $this->listIspsRequest($packageId, $code, $countryCode, $limit, $maxCount, $minCount, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId);
+        $request = $this->listIspsRequest($packageId, $code, $countryCode, $limit, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId, $maxCount, $minCount);
         return \ProxyRequest\Support\ResponseHandler::send($this->client, $request, $this->createHttpClientOption(), array (
   200 => '\\ProxyRequest\\Dto\\PaginatedISPList',
 ));
@@ -3092,9 +3092,9 @@ class LocationsResource
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listIspsAsync($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)
+    public function listIspsAsync($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)
     {
-        return $this->listIspsAsyncWithHttpInfo($packageId, $code, $countryCode, $limit, $maxCount, $minCount, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId)
+        return $this->listIspsAsyncWithHttpInfo($packageId, $code, $countryCode, $limit, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId, $maxCount, $minCount)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3124,9 +3124,9 @@ class LocationsResource
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listIspsAsyncWithHttpInfo($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)
+    public function listIspsAsyncWithHttpInfo($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)
     {
-        $request = $this->listIspsRequest($packageId, $code, $countryCode, $limit, $maxCount, $minCount, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId);
+        $request = $this->listIspsRequest($packageId, $code, $countryCode, $limit, $name, $offset, $ordering, $search, $acceptLanguage, $contentType, $impersonateUserId, $maxCount, $minCount);
         return \ProxyRequest\Support\ResponseHandler::sendAsync($this->client, $request, $this->createHttpClientOption(), array (
   200 => '\\ProxyRequest\\Dto\\PaginatedISPList',
 ));
@@ -3152,7 +3152,7 @@ class LocationsResource
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listIspsRequest($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)
+    public function listIspsRequest($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)
     {
 
         // verify the required parameter 'packageId' is set

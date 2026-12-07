@@ -73,7 +73,7 @@ function preserveImpersonationArguments(string $source): string
     }, $source) ?? throw new RuntimeException('Unable to preserve impersonation arguments');
 }
 
-$locations = '(?:getCity|getCountry|getRegion|listAsns|listCities|listCountries|listRegions)';
+$locations = '(?:getCity|getCountry|getRegion|listAsns|listCities|listCountries|listIsps|listRegions)';
 foreach (glob($root . '/src/Resource/*Resource.php') ?: [] as $path) {
     if ('SessionsResource.php' === basename($path)) {
         continue;

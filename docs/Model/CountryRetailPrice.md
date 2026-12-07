@@ -1,11 +1,11 @@
-# CartLine
+# CountryRetailPrice
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**quantity** | **int** |  |
-**location** | [**\ProxyRequest\Dto\LocationSelection**](LocationSelection.md) |  |
-**operator** | **string** |  | [optional]
+**countryCode** | **string** |  |
+**purchasePriceCents** | **int** |  |
+**renewalPriceCents** | **int** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **tierId** | **string** |  | [optional]
 **minQuantity** | **int** |  | [optional]
 **unitPriceCents** | **int** |  | [optional]
-**items** | [**\ProxyRequest\Dto\CartLine[]**](CartLine.md) |  | [optional]
+**items** | [**\ProxyRequest\Dto\QuotedCartLine[]**](QuotedCartLine.md) |  | [optional]
 **version** | **int** |  |
 **termId** | **string** |  |
 **offerId** | **string** |  | [optional]

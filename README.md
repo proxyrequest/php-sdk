@@ -121,9 +121,9 @@ them to browser code.
 
 ## Resource API
 
-`Client` exposes 20 API groups. The pinned public schema contains 125 operations;
-disabled `sessions_list` and `sessions_destroy` operations are intentionally
-excluded. Sticky session options in proxy generation remain supported.
+`Client` exposes 124 operations across 20 API groups. The pinned public schema
+also lists the disabled `sessions_list` and `sessions_destroy` operations.
+Sticky session options are available in proxy generation.
 
 See [backend compatibility and MFA](docs/backend-compatibility.md) for updated
 login examples and response-model migration notes.
@@ -154,6 +154,33 @@ $client->kyc();
 All operation parameters and return types are documented in the generated
 [API resource reference](docs/Api/) and [DTO model reference](docs/Model/).
 IDs are opaque strings and byte amounts follow the schema: provider balances use decimal strings; other byte amounts use 64-bit integers.
+
+## ZIP code targeting
+
+Both ZIP lookup methods require the package ID. Use the returned ZIP record
+ID for detail lookups, and keep postal codes as strings to preserve leading
+zeros. Proxy generation requires a concrete country when targeting a ZIP code.
+
+```php
+$zipCodes = $client->locations()->listZipcodes(
+    packageId: $packageId,
+    code: '02108',
+    countryCode: 'us',
+);
+
+foreach ($zipCodes->getResults() as $zipCode) {
+    $postal = $client->locations()->getZipcode($zipCode->getId(), $packageId);
+    $proxies = $client->proxies()->generate(new \ProxyRequest\Dto\GenerateProxyRequest([
+        'packageId' => $packageId,
+        'quantity' => 1,
+        'targeting' => new \ProxyRequest\Dto\ProxyGenerationTargetingRequest([
+            'country' => $postal->getCountry()->getCode(),
+            'zip' => $postal->getCode(),
+        ]),
+    ]));
+    break;
+}
+```
 
 ## Automatic retries and optimistic concurrency
 

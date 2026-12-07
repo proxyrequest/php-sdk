@@ -2188,18 +2188,18 @@ class ProfileResource
      *
      * Manage two-factor authentication
      *
-     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest $twoFactorSetupRequestRequest twoFactorSetupRequestRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest|null $twoFactorSetupRequestRequest twoFactorSetupRequestRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setupTwoFactor'] to see the possible values for this operation
      *
      * @throws \ProxyRequest\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ProxyRequest\Dto\TwoFactorSetupResponse|\ProxyRequest\Dto\MFAError|\ProxyRequest\Dto\MFAError|\ProxyRequest\Dto\MFAError|\ProxyRequest\Dto\MFAError|\ProxyRequest\Dto\MFAError
      */
-    public function setupTwoFactor($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
+    public function setupTwoFactor($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
     {
-        list($response) = $this->setupTwoFactorWithHttpInfo($twoFactorSetupRequestRequest, $acceptLanguage, $contentType, $impersonateUserId);
+        list($response) = $this->setupTwoFactorWithHttpInfo($acceptLanguage, $twoFactorSetupRequestRequest, $contentType, $impersonateUserId);
         return $response;
     }
 
@@ -2208,9 +2208,9 @@ class ProfileResource
      *
      * @return \ProxyRequest\ApiResponse
      */
-    public function setupTwoFactorWithResponse($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null): \ProxyRequest\ApiResponse
+    public function setupTwoFactorWithResponse($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null): \ProxyRequest\ApiResponse
     {
-        return \ProxyRequest\ApiResponse::fromHttpInfo($this->setupTwoFactorWithHttpInfo($twoFactorSetupRequestRequest, $acceptLanguage, $contentType, $impersonateUserId));
+        return \ProxyRequest\ApiResponse::fromHttpInfo($this->setupTwoFactorWithHttpInfo($acceptLanguage, $twoFactorSetupRequestRequest, $contentType, $impersonateUserId));
     }
 
     /**
@@ -2218,18 +2218,18 @@ class ProfileResource
      *
      * Manage two-factor authentication
      *
-     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest $twoFactorSetupRequestRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest|null $twoFactorSetupRequestRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setupTwoFactor'] to see the possible values for this operation
      *
      * @throws \ProxyRequest\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ProxyRequest\Dto\TwoFactorSetupResponse|\ProxyRequest\Dto\MFAError|\ProxyRequest\Dto\MFAError|\ProxyRequest\Dto\MFAError|\ProxyRequest\Dto\MFAError|\ProxyRequest\Dto\MFAError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setupTwoFactorWithHttpInfo($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
+    public function setupTwoFactorWithHttpInfo($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
     {
-        $request = $this->setupTwoFactorRequest($twoFactorSetupRequestRequest, $acceptLanguage, $contentType, $impersonateUserId);
+        $request = $this->setupTwoFactorRequest($acceptLanguage, $twoFactorSetupRequestRequest, $contentType, $impersonateUserId);
         return \ProxyRequest\Support\ResponseHandler::send($this->client, $request, $this->createHttpClientOption(), array (
   200 => '\\ProxyRequest\\Dto\\TwoFactorSetupResponse',
 ));
@@ -2240,17 +2240,17 @@ class ProfileResource
      *
      * Manage two-factor authentication
      *
-     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest $twoFactorSetupRequestRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest|null $twoFactorSetupRequestRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setupTwoFactor'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setupTwoFactorAsync($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
+    public function setupTwoFactorAsync($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
     {
-        return $this->setupTwoFactorAsyncWithHttpInfo($twoFactorSetupRequestRequest, $acceptLanguage, $contentType, $impersonateUserId)
+        return $this->setupTwoFactorAsyncWithHttpInfo($acceptLanguage, $twoFactorSetupRequestRequest, $contentType, $impersonateUserId)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2263,17 +2263,17 @@ class ProfileResource
      *
      * Manage two-factor authentication
      *
-     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest $twoFactorSetupRequestRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest|null $twoFactorSetupRequestRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setupTwoFactor'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setupTwoFactorAsyncWithHttpInfo($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
+    public function setupTwoFactorAsyncWithHttpInfo($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
     {
-        $request = $this->setupTwoFactorRequest($twoFactorSetupRequestRequest, $acceptLanguage, $contentType, $impersonateUserId);
+        $request = $this->setupTwoFactorRequest($acceptLanguage, $twoFactorSetupRequestRequest, $contentType, $impersonateUserId);
         return \ProxyRequest\Support\ResponseHandler::sendAsync($this->client, $request, $this->createHttpClientOption(), array (
   200 => '\\ProxyRequest\\Dto\\TwoFactorSetupResponse',
 ));
@@ -2282,23 +2282,17 @@ class ProfileResource
     /**
      * Create request for operation 'setupTwoFactor'
      *
-     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest $twoFactorSetupRequestRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\TwoFactorSetupRequestRequest|null $twoFactorSetupRequestRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setupTwoFactor'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setupTwoFactorRequest($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
+    public function setupTwoFactorRequest($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)
     {
 
-        // verify the required parameter 'twoFactorSetupRequestRequest' is set
-        if ($twoFactorSetupRequestRequest === null || (is_array($twoFactorSetupRequestRequest) && count($twoFactorSetupRequestRequest) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $twoFactorSetupRequestRequest when calling setupTwoFactor'
-            );
-        }
 
 
 

@@ -9,16 +9,16 @@
         "runtime": "64-bit PHP 8.5 or later",
         "install": "composer require proxyrequest/php-sdk",
         "openapi": {
-            "commit": "1d36b7a78ef677ad1b67d674505119758627e9fc",
+            "commit": "daed0bbac15a3b0e9f7aba63b0833bf3aae1da87",
             "excludedOperations": [
                 "sessions_destroy",
                 "sessions_list"
             ],
             "repository": "papaproxy/api",
-            "sha256": "ac6996101a9cb8a3b9a02c848a6903413a854a53647abfceaa538d4aa797b59c",
+            "sha256": "08a7f2daf0bf68a3f2df6c1b6733aab49c5c129440311eadad6b31ba66619096",
             "source": "openapi.yml",
-            "operations": 125,
-            "schemas": 235
+            "operations": 126,
+            "schemas": 240
         }
     },
     "setup": [
@@ -7069,33 +7069,33 @@
                     "signatures": [
                         {
                             "label": "Sync",
-                            "signature": "$client->locations()->listIsps($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)"
+                            "signature": "$client->locations()->listIsps($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)"
                         }
                     ],
                     "variants": [
                         {
                             "name": "listIspsWithResponse",
-                            "signature": "$client->locations()->listIspsWithResponse($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null): \\ProxyRequest\\ApiResponse",
+                            "signature": "$client->locations()->listIspsWithResponse($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null): \\ProxyRequest\\ApiResponse",
                             "description": "Returns an ApiResponse with decoded data and HTTP metadata."
                         },
                         {
                             "name": "listIspsWithHttpInfo",
-                            "signature": "$client->locations()->listIspsWithHttpInfo($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)",
+                            "signature": "$client->locations()->listIspsWithHttpInfo($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)",
                             "description": "Returns the OpenAPI Generator response tuple."
                         },
                         {
                             "name": "listIspsAsync",
-                            "signature": "$client->locations()->listIspsAsync($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)",
+                            "signature": "$client->locations()->listIspsAsync($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)",
                             "description": "Returns a Guzzle promise for the decoded result."
                         },
                         {
                             "name": "listIspsAsyncWithHttpInfo",
-                            "signature": "$client->locations()->listIspsAsyncWithHttpInfo($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)",
+                            "signature": "$client->locations()->listIspsAsyncWithHttpInfo($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)",
                             "description": "Returns a Guzzle promise for the response tuple."
                         },
                         {
                             "name": "listIspsRequest",
-                            "signature": "$client->locations()->listIspsRequest($packageId, $code = null, $countryCode = null, $limit = null, $maxCount = null, $minCount = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null)",
+                            "signature": "$client->locations()->listIspsRequest($packageId, $code = null, $countryCode = null, $limit = null, $name = null, $offset = null, $ordering = null, $search = null, $acceptLanguage = null, string $contentType = self::contentTypes['listIsps'][0], $impersonateUserId = null, $maxCount = null, $minCount = null)",
                             "description": "Builds the PSR-7 request without sending it."
                         }
                     ],
@@ -11518,7 +11518,7 @@
                     "operationId": "orders_availability_retrieve",
                     "name": "getAvailability",
                     "summary": "Available static rental locations",
-                    "description": "List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators. Filter by package_id and network_class (isp, dc or mobile). Counts deduplicate endpoints and include capacity and port constraints; checkout rechecks inventory atomically.",
+                    "description": "List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators. Filter by package_id and network_class (isp, dc or mobile). Check a requested quantity using the purchase quote.",
                     "httpMethod": "GET",
                     "path": "/orders/availability",
                     "signatures": [
@@ -11861,6 +11861,151 @@
                     }
                 },
                 {
+                    "operationId": "orders_isp_cart_purchase_create",
+                    "name": "reserveIspCart",
+                    "summary": "Reserve an ISP cart",
+                    "description": "Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the complete cart.",
+                    "httpMethod": "POST",
+                    "path": "/orders/isp-cart/purchase",
+                    "signatures": [
+                        {
+                            "label": "Sync",
+                            "signature": "$client->orders()->reserveIspCart($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)"
+                        }
+                    ],
+                    "variants": [
+                        {
+                            "name": "reserveIspCartWithResponse",
+                            "signature": "$client->orders()->reserveIspCartWithResponse($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null): \\ProxyRequest\\ApiResponse",
+                            "description": "Returns an ApiResponse with decoded data and HTTP metadata."
+                        },
+                        {
+                            "name": "reserveIspCartWithHttpInfo",
+                            "signature": "$client->orders()->reserveIspCartWithHttpInfo($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)",
+                            "description": "Returns the OpenAPI Generator response tuple."
+                        },
+                        {
+                            "name": "reserveIspCartAsync",
+                            "signature": "$client->orders()->reserveIspCartAsync($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)",
+                            "description": "Returns a Guzzle promise for the decoded result."
+                        },
+                        {
+                            "name": "reserveIspCartAsyncWithHttpInfo",
+                            "signature": "$client->orders()->reserveIspCartAsyncWithHttpInfo($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)",
+                            "description": "Returns a Guzzle promise for the response tuple."
+                        },
+                        {
+                            "name": "reserveIspCartRequest",
+                            "signature": "$client->orders()->reserveIspCartRequest($ispCartPurchaseRequest, $idempotencyKey = null, $acceptLanguage = null, string $contentType = self::contentTypes['reserveIspCart'][0], $impersonateUserId = null)",
+                            "description": "Builds the PSR-7 request without sending it."
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "idempotencyKey",
+                            "wireName": "Idempotency-Key",
+                            "in": "header",
+                            "required": false,
+                            "type": "string",
+                            "default": null,
+                            "description": "Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.",
+                            "example": "{Idempotency-Key}",
+                            "modelRefs": []
+                        },
+                        {
+                            "name": "acceptLanguage",
+                            "wireName": "Accept-Language",
+                            "in": "header",
+                            "required": false,
+                            "type": "string",
+                            "default": "en",
+                            "description": "Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.",
+                            "example": "en",
+                            "modelRefs": []
+                        }
+                    ],
+                    "body": {
+                        "name": "ispCartPurchaseRequest",
+                        "required": true,
+                        "type": "IspCartPurchaseRequest",
+                        "description": "",
+                        "modelRefs": [
+                            "IspCartPurchaseRequest"
+                        ]
+                    },
+                    "returns": {
+                        "type": "IspCartReservation",
+                        "description": "The resource or action result was created successfully.",
+                        "modelRefs": [
+                            "IspCartReservation"
+                        ]
+                    },
+                    "errors": [
+                        {
+                            "status": "409",
+                            "description": ""
+                        },
+                        {
+                            "status": "400",
+                            "description": "The request is malformed or violates a business rule."
+                        },
+                        {
+                            "status": "401",
+                            "description": "Authentication credentials are missing, expired, or invalid."
+                        },
+                        {
+                            "status": "403",
+                            "description": "The authenticated account cannot perform this operation."
+                        }
+                    ],
+                    "throws": [
+                        {
+                            "type": "ApiException",
+                            "description": "Normalized API, transport, and response processing failure.",
+                            "conditions": [
+                                {
+                                    "kind": "ErrorKind::Conflict",
+                                    "description": "The operation conflicts with the current resource or idempotency state."
+                                },
+                                {
+                                    "kind": "ErrorKind::Validation",
+                                    "description": "The request arguments or business rules are invalid."
+                                },
+                                {
+                                    "kind": "ErrorKind::Authentication",
+                                    "description": "Authentication credentials are missing, expired, or invalid."
+                                },
+                                {
+                                    "kind": "ErrorKind::Permission",
+                                    "description": "The authenticated account cannot perform this operation."
+                                },
+                                {
+                                    "kind": "ErrorKind::Network",
+                                    "description": "The request could not reach ProxyRequest."
+                                },
+                                {
+                                    "kind": "ErrorKind::Unexpected",
+                                    "description": "The response could not be decoded or did not match the SDK contract."
+                                }
+                            ]
+                        },
+                        {
+                            "type": "InvalidArgumentException",
+                            "description": "A required argument is missing or violates a local SDK constraint.",
+                            "conditions": [
+                                {
+                                    "kind": "local validation",
+                                    "description": "The request was rejected before it was sent."
+                                }
+                            ]
+                        }
+                    ],
+                    "example": {
+                        "language": "php",
+                        "code": "$result = $client->orders()->reserveIspCart(\n    ispCartPurchaseRequest: new Dto\\IspCartPurchaseRequest([\n        'groups' => [\n            [\n                'term_id' => '550e8400-e29b-41d4-a716-446655440000',\n                'items' => [\n                    [\n                        'quantity' => 1,\n                        'location' => [\n                            'country_code' => '{country_code}',\n                        ],\n                    ],\n                ],\n            ],\n        ],\n        'idempotency_key' => '{idempotency_key}',\n    ]),\n);"
+                    }
+                },
+                {
                     "operationId": "orders_products_retrieve",
                     "name": "listProducts",
                     "summary": "Available proxy products",
@@ -12127,7 +12272,7 @@
                     "operationId": "orders_purchase_quote_create",
                     "name": "quotePurchase",
                     "summary": "Quote a static rental selection",
-                    "description": "Calculate one all-units quantity tier across all items in one package and term without reserving or charging. Overlapping geographic and operator scopes cannot double-count inventory. Supports the compatible single-location form. Proxy location is separate from billing country.",
+                    "description": "Calculate country-specific ISP prices or the applicable all-units quantity tier across items in one package and term without reserving or charging. Overlapping geographic and operator scopes cannot double-count inventory. Cart items that exceed matching inventory return 400 with code insufficient_stock. Supports the compatible single-location form. Proxy location is separate from billing country.",
                     "httpMethod": "POST",
                     "path": "/orders/purchase/quote",
                     "signatures": [
@@ -13614,33 +13759,33 @@
                     "signatures": [
                         {
                             "label": "Sync",
-                            "signature": "$client->profile()->setupTwoFactor($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)"
+                            "signature": "$client->profile()->setupTwoFactor($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)"
                         }
                     ],
                     "variants": [
                         {
                             "name": "setupTwoFactorWithResponse",
-                            "signature": "$client->profile()->setupTwoFactorWithResponse($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null): \\ProxyRequest\\ApiResponse",
+                            "signature": "$client->profile()->setupTwoFactorWithResponse($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null): \\ProxyRequest\\ApiResponse",
                             "description": "Returns an ApiResponse with decoded data and HTTP metadata."
                         },
                         {
                             "name": "setupTwoFactorWithHttpInfo",
-                            "signature": "$client->profile()->setupTwoFactorWithHttpInfo($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)",
+                            "signature": "$client->profile()->setupTwoFactorWithHttpInfo($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)",
                             "description": "Returns the OpenAPI Generator response tuple."
                         },
                         {
                             "name": "setupTwoFactorAsync",
-                            "signature": "$client->profile()->setupTwoFactorAsync($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)",
+                            "signature": "$client->profile()->setupTwoFactorAsync($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)",
                             "description": "Returns a Guzzle promise for the decoded result."
                         },
                         {
                             "name": "setupTwoFactorAsyncWithHttpInfo",
-                            "signature": "$client->profile()->setupTwoFactorAsyncWithHttpInfo($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)",
+                            "signature": "$client->profile()->setupTwoFactorAsyncWithHttpInfo($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)",
                             "description": "Returns a Guzzle promise for the response tuple."
                         },
                         {
                             "name": "setupTwoFactorRequest",
-                            "signature": "$client->profile()->setupTwoFactorRequest($twoFactorSetupRequestRequest, $acceptLanguage = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)",
+                            "signature": "$client->profile()->setupTwoFactorRequest($acceptLanguage = null, $twoFactorSetupRequestRequest = null, string $contentType = self::contentTypes['setupTwoFactor'][0], $impersonateUserId = null)",
                             "description": "Builds the PSR-7 request without sending it."
                         }
                     ],
@@ -20387,16 +20532,6 @@
                     "modelRefs": []
                 },
                 {
-                    "name": "available",
-                    "wireName": "available",
-                    "type": "int",
-                    "required": true,
-                    "default": null,
-                    "description": "|",
-                    "enum": null,
-                    "modelRefs": []
-                },
-                {
                     "name": "terms",
                     "wireName": "terms",
                     "type": "[RentalTermOption[]](RentalTermOption.md)",
@@ -20577,45 +20712,6 @@
             "kind": "enum",
             "description": "",
             "fields": []
-        },
-        {
-            "name": "CartLine",
-            "kind": "class",
-            "description": "",
-            "fields": [
-                {
-                    "name": "quantity",
-                    "wireName": "quantity",
-                    "type": "int",
-                    "required": true,
-                    "default": null,
-                    "description": "|",
-                    "enum": null,
-                    "modelRefs": []
-                },
-                {
-                    "name": "location",
-                    "wireName": "location",
-                    "type": "LocationSelection",
-                    "required": true,
-                    "default": null,
-                    "description": "|",
-                    "enum": null,
-                    "modelRefs": [
-                        "LocationSelection"
-                    ]
-                },
-                {
-                    "name": "operator",
-                    "wireName": "operator",
-                    "type": "string",
-                    "required": true,
-                    "default": null,
-                    "description": "| [optional]",
-                    "enum": null,
-                    "modelRefs": []
-                }
-            ]
         },
         {
             "name": "CartLineRequest",
@@ -21258,6 +21354,43 @@
                     "modelRefs": [
                         "LocationCodeName"
                     ]
+                }
+            ]
+        },
+        {
+            "name": "CountryRetailPrice",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "countryCode",
+                    "wireName": "countryCode",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "purchasePriceCents",
+                    "wireName": "purchasePriceCents",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "renewalPriceCents",
+                    "wireName": "renewalPriceCents",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
                 }
             ]
         },
@@ -24848,6 +24981,91 @@
             ]
         },
         {
+            "name": "IspCartGroupRequest",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "termId",
+                    "wireName": "termId",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "items",
+                    "wireName": "items",
+                    "type": "[CartLineRequest[]](CartLineRequest.md)",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": [
+                        "CartLineRequest"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "IspCartPurchaseRequest",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "groups",
+                    "wireName": "groups",
+                    "type": "[IspCartGroupRequest[]](IspCartGroupRequest.md)",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": [
+                        "IspCartGroupRequest"
+                    ]
+                },
+                {
+                    "name": "idempotencyKey",
+                    "wireName": "idempotencyKey",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                }
+            ]
+        },
+        {
+            "name": "IspCartReservation",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "orderId",
+                    "wireName": "orderId",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "reservedUntil",
+                    "wireName": "reservedUntil",
+                    "type": "DateTime",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                }
+            ]
+        },
+        {
             "name": "KindEnum",
             "kind": "enum",
             "description": "* `purchase` - purchase * `renewal` - renewal",
@@ -25092,16 +25310,6 @@
                     "name": "label",
                     "wireName": "label",
                     "type": "string",
-                    "required": true,
-                    "default": null,
-                    "description": "|",
-                    "enum": null,
-                    "modelRefs": []
-                },
-                {
-                    "name": "count",
-                    "wireName": "count",
-                    "type": "int",
                     "required": true,
                     "default": null,
                     "description": "|",
@@ -30210,6 +30418,55 @@
             ]
         },
         {
+            "name": "QuotedCartLine",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "quantity",
+                    "wireName": "quantity",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "location",
+                    "wireName": "location",
+                    "type": "LocationSelection",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": [
+                        "LocationSelection"
+                    ]
+                },
+                {
+                    "name": "operator",
+                    "wireName": "operator",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "unitPriceCents",
+                    "wireName": "unitPriceCents",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                }
+            ]
+        },
+        {
             "name": "ReasonEnum",
             "kind": "enum",
             "description": "* `not_working` - not_working * `slow_speed` - slow_speed * `blocked` - blocked * `other` - other",
@@ -31261,6 +31518,18 @@
             "description": "",
             "fields": [
                 {
+                    "name": "countryPrices",
+                    "wireName": "countryPrices",
+                    "type": "[CountryRetailPrice[]](CountryRetailPrice.md)",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": [
+                        "CountryRetailPrice"
+                    ]
+                },
+                {
                     "name": "id",
                     "wireName": "id",
                     "type": "string",
@@ -31360,6 +31629,43 @@
             "fields": []
         },
         {
+            "name": "RentalPriceTier",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "minQuantity",
+                    "wireName": "minQuantity",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "purchasePriceCents",
+                    "wireName": "purchasePriceCents",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "renewalPriceCents",
+                    "wireName": "renewalPriceCents",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                }
+            ]
+        },
+        {
             "name": "RentalQuote",
             "kind": "class",
             "description": "",
@@ -31409,13 +31715,13 @@
                 {
                     "name": "items",
                     "wireName": "items",
-                    "type": "[CartLine[]](CartLine.md)",
+                    "type": "[QuotedCartLine[]](QuotedCartLine.md)",
                     "required": true,
                     "default": null,
                     "description": "| [optional]",
                     "enum": null,
                     "modelRefs": [
-                        "CartLine"
+                        "QuotedCartLine"
                     ]
                 },
                 {
@@ -31578,6 +31884,18 @@
             "description": "",
             "fields": [
                 {
+                    "name": "countryPrices",
+                    "wireName": "countryPrices",
+                    "type": "[CountryRetailPrice[]](CountryRetailPrice.md)",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": [
+                        "CountryRetailPrice"
+                    ]
+                },
+                {
                     "name": "id",
                     "wireName": "id",
                     "type": "string",
@@ -31660,24 +31978,16 @@
                     "modelRefs": []
                 },
                 {
-                    "name": "available",
-                    "wireName": "available",
-                    "type": "int",
-                    "required": true,
-                    "default": null,
-                    "description": "|",
-                    "enum": null,
-                    "modelRefs": []
-                },
-                {
                     "name": "priceTiers",
                     "wireName": "priceTiers",
-                    "type": "array<array<string,mixed>>",
+                    "type": "[RentalPriceTier[]](RentalPriceTier.md)",
                     "required": true,
                     "default": null,
                     "description": "|",
                     "enum": null,
-                    "modelRefs": []
+                    "modelRefs": [
+                        "RentalPriceTier"
+                    ]
                 }
             ]
         },

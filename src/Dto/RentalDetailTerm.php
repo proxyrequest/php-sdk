@@ -57,6 +57,7 @@ class RentalDetailTerm extends \ProxyRequest\Support\AdditionalProperties implem
      * @var string[]
      */
     protected static $openAPITypes = [
+        'countryPrices' => '\ProxyRequest\Dto\CountryRetailPrice[]',
         'id' => 'string',
         'name' => 'string',
         'durationKind' => '\ProxyRequest\Dto\DurationKindEnum',
@@ -72,6 +73,7 @@ class RentalDetailTerm extends \ProxyRequest\Support\AdditionalProperties implem
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'countryPrices' => null,
         'id' => 'uuid',
         'name' => null,
         'durationKind' => null,
@@ -85,6 +87,7 @@ class RentalDetailTerm extends \ProxyRequest\Support\AdditionalProperties implem
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'countryPrices' => false,
         'id' => false,
         'name' => false,
         'durationKind' => false,
@@ -178,6 +181,7 @@ class RentalDetailTerm extends \ProxyRequest\Support\AdditionalProperties implem
      * @var string[]
      */
     protected static $attributeMap = [
+        'countryPrices' => 'country_prices',
         'id' => 'id',
         'name' => 'name',
         'durationKind' => 'duration_kind',
@@ -191,6 +195,7 @@ class RentalDetailTerm extends \ProxyRequest\Support\AdditionalProperties implem
      * @var string[]
      */
     protected static $setters = [
+        'countryPrices' => 'setCountryPrices',
         'id' => 'setId',
         'name' => 'setName',
         'durationKind' => 'setDurationKind',
@@ -204,6 +209,7 @@ class RentalDetailTerm extends \ProxyRequest\Support\AdditionalProperties implem
      * @var string[]
      */
     protected static $getters = [
+        'countryPrices' => 'getCountryPrices',
         'id' => 'getId',
         'name' => 'getName',
         'durationKind' => 'getDurationKind',
@@ -268,6 +274,7 @@ class RentalDetailTerm extends \ProxyRequest\Support\AdditionalProperties implem
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('countryPrices', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('durationKind', $data ?? [], null);
@@ -339,6 +346,33 @@ class RentalDetailTerm extends \ProxyRequest\Support\AdditionalProperties implem
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets countryPrices
+     *
+     * @return \ProxyRequest\Dto\CountryRetailPrice[]|null
+     */
+    public function getCountryPrices()
+    {
+        return $this->container['countryPrices'];
+    }
+
+    /**
+     * Sets countryPrices
+     *
+     * @param \ProxyRequest\Dto\CountryRetailPrice[]|null $countryPrices countryPrices
+     *
+     * @return self
+     */
+    public function setCountryPrices($countryPrices)
+    {
+        if (is_null($countryPrices)) {
+            throw new \InvalidArgumentException('non-nullable countryPrices cannot be null');
+        }
+        $this->container['countryPrices'] = $countryPrices;
+
+        return $this;
+    }
 
     /**
      * Gets id

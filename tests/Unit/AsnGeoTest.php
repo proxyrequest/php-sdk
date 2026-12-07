@@ -54,4 +54,17 @@ final class AsnGeoTest extends TestCase
         self::assertCount(1, $record->getGeo());
         self::assertSame('us', $record->getGeo()[0]->getCountry()->getCode());
     }
+
+    public function testIspCountFiltersPreservePositionalArguments(): void
+    {
+        $resource = Client::withApiKey('key')->locations();
+        $request = $resource->listIspsRequest('package', 'isp', 'us', 5, 'Provider', 2, 'name', 'query', 'uk', 'application/json', 'user', maxCount: 10, minCount: 1);
+        parse_str($request->getUri()->getQuery(), $query);
+        self::assertSame('Provider', $query['name']);
+        self::assertSame('2', $query['offset']);
+        self::assertSame('10', $query['max_count']);
+        self::assertSame('1', $query['min_count']);
+        self::assertSame('uk', $request->getHeaderLine('Accept-Language'));
+        self::assertSame('user', $request->getHeaderLine('X-Impersonate-User'));
+    }
 }

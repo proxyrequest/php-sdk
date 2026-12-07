@@ -116,6 +116,7 @@ operationIdNameMappings:
   orders_replacement_requests_create: requestReplacement
   orders_availability_retrieve: getAvailability
   orders_catalog_retrieve: listCatalog
+  orders_isp_cart_purchase_create: reserveIspCart
   orders_products_retrieve: listProducts
   orders_purchase_create: reserve
   orders_purchase_quote_create: quotePurchase

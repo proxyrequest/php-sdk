@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**countryPrices** | [**\ProxyRequest\Dto\CountryRetailPrice[]**](CountryRetailPrice.md) |  | [optional]
 **id** | **string** |  |
 **packageId** | **string** |  |
 **name** | **string** |  |
@@ -12,7 +13,6 @@ Name | Type | Description | Notes
 **durationValue** | **int** |  |
 **networkClass** | **string** |  |
 **allocationMode** | **string** |  |
-**available** | **int** |  |
-**priceTiers** | **array<string,mixed>[]** |  |
+**priceTiers** | [**\ProxyRequest\Dto\RentalPriceTier[]**](RentalPriceTier.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

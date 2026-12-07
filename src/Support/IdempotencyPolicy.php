@@ -20,6 +20,7 @@ final class IdempotencyPolicy
         ['POST', '#^/orders/[^/]+/checkout$#D', true],
         ['POST', '#^/orders/[^/]+/renew$#D', true],
         ['POST', '#^/orders/[^/]+/replacement\\-requests$#D', true],
+        ['POST', '#^/orders/isp\\-cart/purchase$#D', true],
         ['POST', '#^/orders/purchase$#D', true],
         ['POST', '#^/static/purchases$#D', true],
         ['POST', '#^/static/purchases/[^/]+/checkout$#D', true],

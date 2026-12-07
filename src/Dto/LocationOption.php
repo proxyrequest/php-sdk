@@ -60,7 +60,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
         'id' => 'string',
         'value' => 'string',
         'label' => 'string',
-        'count' => 'int',
         'regionId' => 'string'
     ];
 
@@ -75,7 +74,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
         'id' => null,
         'value' => null,
         'label' => null,
-        'count' => null,
         'regionId' => null
     ];
 
@@ -88,7 +86,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
         'id' => false,
         'value' => false,
         'label' => false,
-        'count' => false,
         'regionId' => false
     ];
 
@@ -181,7 +178,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
         'id' => 'id',
         'value' => 'value',
         'label' => 'label',
-        'count' => 'count',
         'regionId' => 'region_id'
     ];
 
@@ -194,7 +190,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
         'id' => 'setId',
         'value' => 'setValue',
         'label' => 'setLabel',
-        'count' => 'setCount',
         'regionId' => 'setRegionId'
     ];
 
@@ -207,7 +202,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
         'id' => 'getId',
         'value' => 'getValue',
         'label' => 'getLabel',
-        'count' => 'getCount',
         'regionId' => 'getRegionId'
     ];
 
@@ -271,7 +265,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('value', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
-        $this->setIfExists('count', $data ?? [], null);
         $this->setIfExists('regionId', $data ?? [], null);
     }
 
@@ -311,13 +304,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
         if ($this->container['label'] === null) {
             $invalidProperties[] = "'label' can't be null";
         }
-        if ($this->container['count'] === null) {
-            $invalidProperties[] = "'count' can't be null";
-        }
-        if (($this->container['count'] < 0)) {
-            $invalidProperties[] = "invalid value for 'count', must be bigger than or equal to 0.";
-        }
-
         return $invalidProperties;
     }
 
@@ -410,38 +396,6 @@ class LocationOption extends \ProxyRequest\Support\AdditionalProperties implemen
             throw new \InvalidArgumentException('non-nullable label cannot be null');
         }
         $this->container['label'] = $label;
-
-        return $this;
-    }
-
-    /**
-     * Gets count
-     *
-     * @return int
-     */
-    public function getCount()
-    {
-        return $this->container['count'];
-    }
-
-    /**
-     * Sets count
-     *
-     * @param int $count count
-     *
-     * @return self
-     */
-    public function setCount($count)
-    {
-        if (is_null($count)) {
-            throw new \InvalidArgumentException('non-nullable count cannot be null');
-        }
-
-        if (($count < 0)) {
-            throw new \InvalidArgumentException('invalid value for $count when calling LocationOption., must be bigger than or equal to 0.');
-        }
-
-        $this->container['count'] = $count;
 
         return $this;
     }

@@ -5,7 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **currency** | **string** |  |
-**available** | **int** |  |
 **terms** | [**\ProxyRequest\Dto\RentalTermOption[]**](RentalTermOption.md) |  |
 **countries** | [**\ProxyRequest\Dto\LocationOption[]**](LocationOption.md) |  |
 **regions** | [**\ProxyRequest\Dto\LocationOption[]**](LocationOption.md) |  |

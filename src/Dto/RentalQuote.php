@@ -61,7 +61,7 @@ class RentalQuote extends \ProxyRequest\Support\AdditionalProperties implements 
         'tierId' => 'string',
         'minQuantity' => 'int',
         'unitPriceCents' => 'int',
-        'items' => '\ProxyRequest\Dto\CartLine[]',
+        'items' => '\ProxyRequest\Dto\QuotedCartLine[]',
         'version' => 'int',
         'termId' => 'string',
         'offerId' => 'string',
@@ -572,7 +572,7 @@ class RentalQuote extends \ProxyRequest\Support\AdditionalProperties implements 
     /**
      * Gets items
      *
-     * @return \ProxyRequest\Dto\CartLine[]|null
+     * @return \ProxyRequest\Dto\QuotedCartLine[]|null
      */
     public function getItems()
     {
@@ -582,7 +582,7 @@ class RentalQuote extends \ProxyRequest\Support\AdditionalProperties implements 
     /**
      * Sets items
      *
-     * @param \ProxyRequest\Dto\CartLine[]|null $items items
+     * @param \ProxyRequest\Dto\QuotedCartLine[]|null $items items
      *
      * @return self
      */

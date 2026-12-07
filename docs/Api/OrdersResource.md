@@ -23,6 +23,7 @@ All URIs are relative to https://api.proxyrequest.com/api/v1, except if the oper
 | [**renew()**](OrdersResource.md#renew) | **POST** /orders/{id}/renew | Renew an order |
 | [**requestReplacement()**](OrdersResource.md#requestReplacement) | **POST** /orders/{id}/replacement-requests | Request an IP replacement |
 | [**reserve()**](OrdersResource.md#reserve) | **POST** /orders/purchase | Reserve a new Order |
+| [**reserveIspCart()**](OrdersResource.md#reserveIspCart) | **POST** /orders/isp-cart/purchase | Reserve an ISP cart |
 | [**resetPassword()**](OrdersResource.md#resetPassword) | **POST** /reset-password | Confirm an account password reset or rotate an order&#39;s proxy password |
 | [**resetProxyPassword()**](OrdersResource.md#resetProxyPassword) | **POST** /orders/{id}/proxy-password/reset | Rotate the password for a static rental order |
 | [**setCalendarRenewal()**](OrdersResource.md#setCalendarRenewal) | **PUT** /orders/{id}/auto-renewal | Set static calendar renewal settings |
@@ -321,7 +322,7 @@ getAvailability($allocationMode, $cityId, $countryCode, $networkClass, $operator
 
 Available static rental locations
 
-List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators. Filter by package_id and network_class (isp, dc or mobile). Counts deduplicate endpoints and include capacity and port constraints; checkout rechecks inventory atomically.
+List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators. Filter by package_id and network_class (isp, dc or mobile). Check a requested quantity using the purchase quote.
 
 ### Example
 
@@ -913,7 +914,7 @@ quotePurchase($acceptLanguage, $xImpersonateUser, $intentRequest): \ProxyRequest
 
 Quote a static rental selection
 
-Calculate one all-units quantity tier across all items in one package and term without reserving or charging. Overlapping geographic and operator scopes cannot double-count inventory. Supports the compatible single-location form. Proxy location is separate from billing country.
+Calculate country-specific ISP prices or the applicable all-units quantity tier across items in one package and term without reserving or charging. Overlapping geographic and operator scopes cannot double-count inventory. Cart items that exceed matching inventory return 400 with code insufficient_stock. Supports the compatible single-location form. Proxy location is separate from billing country.
 
 ### Example
 
@@ -1248,6 +1249,77 @@ try {
 ### Return type
 
 [**\ProxyRequest\Dto\PurchaseResponse**](../Model/PurchaseResponse.md)
+
+### Authorization
+
+[StaticAuth](../../README.md#StaticAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`, `application/x-www-form-urlencoded`, `multipart/form-data`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `reserveIspCart()`
+
+```php
+reserveIspCart($ispCartPurchaseRequest, $idempotencyKey, $acceptLanguage, $xImpersonateUser): \ProxyRequest\Dto\IspCartReservation
+```
+
+Reserve an ISP cart
+
+Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the complete cart.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: StaticAuth
+$config = ProxyRequest\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = ProxyRequest\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = ProxyRequest\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ProxyRequest\Api\OrdersResource(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$ispCartPurchaseRequest = {"groups":[{"term_id":"550e8400-e29b-41d4-a716-446655440001","items":[{"quantity":1,"location":{"operator":"operator","country_code":"us","region_id":"550e8400-e29b-41d4-a716-446655440001","city_id":"550e8400-e29b-41d4-a716-446655440001"},"operator":"operator"}]}],"idempotency_key":"idempotency key"}; // \ProxyRequest\Dto\IspCartPurchaseRequest
+$idempotencyKey = 'idempotencyKey_example'; // string | Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.
+$acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
+$xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
+
+try {
+    $result = $apiInstance->reserveIspCart($ispCartPurchaseRequest, $idempotencyKey, $acceptLanguage, $xImpersonateUser);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersResource->reserveIspCart: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ispCartPurchaseRequest** | [**\ProxyRequest\Dto\IspCartPurchaseRequest**](../Model/IspCartPurchaseRequest.md)|  | |
+| **idempotencyKey** | **string**| Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. | [optional] |
+| **acceptLanguage** | **string**| Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. | [optional] [default to &#39;en&#39;] |
+| **xImpersonateUser** | **string**| Act as this reseller for this request only. Requires a superuser Static API key. | [optional] |
+
+### Return type
+
+[**\ProxyRequest\Dto\IspCartReservation**](../Model/IspCartReservation.md)
 
 ### Authorization
 

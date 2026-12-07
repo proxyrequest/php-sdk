@@ -57,6 +57,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
      * @var string[]
      */
     protected static $openAPITypes = [
+        'countryPrices' => '\ProxyRequest\Dto\CountryRetailPrice[]',
         'id' => 'string',
         'packageId' => 'string',
         'name' => 'string',
@@ -65,8 +66,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         'durationValue' => 'int',
         'networkClass' => 'string',
         'allocationMode' => 'string',
-        'available' => 'int',
-        'priceTiers' => 'array<string,mixed>[]'
+        'priceTiers' => '\ProxyRequest\Dto\RentalPriceTier[]'
     ];
 
     /**
@@ -77,6 +77,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'countryPrices' => null,
         'id' => 'uuid',
         'packageId' => 'uuid',
         'name' => null,
@@ -85,7 +86,6 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         'durationValue' => null,
         'networkClass' => null,
         'allocationMode' => null,
-        'available' => null,
         'priceTiers' => null
     ];
 
@@ -95,6 +95,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'countryPrices' => false,
         'id' => false,
         'packageId' => false,
         'name' => false,
@@ -103,7 +104,6 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         'durationValue' => false,
         'networkClass' => false,
         'allocationMode' => false,
-        'available' => false,
         'priceTiers' => false
     ];
 
@@ -193,6 +193,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
      * @var string[]
      */
     protected static $attributeMap = [
+        'countryPrices' => 'country_prices',
         'id' => 'id',
         'packageId' => 'package_id',
         'name' => 'name',
@@ -201,7 +202,6 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         'durationValue' => 'duration_value',
         'networkClass' => 'network_class',
         'allocationMode' => 'allocation_mode',
-        'available' => 'available',
         'priceTiers' => 'price_tiers'
     ];
 
@@ -211,6 +211,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
      * @var string[]
      */
     protected static $setters = [
+        'countryPrices' => 'setCountryPrices',
         'id' => 'setId',
         'packageId' => 'setPackageId',
         'name' => 'setName',
@@ -219,7 +220,6 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         'durationValue' => 'setDurationValue',
         'networkClass' => 'setNetworkClass',
         'allocationMode' => 'setAllocationMode',
-        'available' => 'setAvailable',
         'priceTiers' => 'setPriceTiers'
     ];
 
@@ -229,6 +229,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
      * @var string[]
      */
     protected static $getters = [
+        'countryPrices' => 'getCountryPrices',
         'id' => 'getId',
         'packageId' => 'getPackageId',
         'name' => 'getName',
@@ -237,7 +238,6 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         'durationValue' => 'getDurationValue',
         'networkClass' => 'getNetworkClass',
         'allocationMode' => 'getAllocationMode',
-        'available' => 'getAvailable',
         'priceTiers' => 'getPriceTiers'
     ];
 
@@ -298,6 +298,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('countryPrices', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('packageId', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
@@ -306,7 +307,6 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         $this->setIfExists('durationValue', $data ?? [], null);
         $this->setIfExists('networkClass', $data ?? [], null);
         $this->setIfExists('allocationMode', $data ?? [], null);
-        $this->setIfExists('available', $data ?? [], null);
         $this->setIfExists('priceTiers', $data ?? [], null);
     }
 
@@ -365,13 +365,6 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         if ($this->container['allocationMode'] === null) {
             $invalidProperties[] = "'allocationMode' can't be null";
         }
-        if ($this->container['available'] === null) {
-            $invalidProperties[] = "'available' can't be null";
-        }
-        if (($this->container['available'] < 0)) {
-            $invalidProperties[] = "invalid value for 'available', must be bigger than or equal to 0.";
-        }
-
         if ($this->container['priceTiers'] === null) {
             $invalidProperties[] = "'priceTiers' can't be null";
         }
@@ -389,6 +382,33 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets countryPrices
+     *
+     * @return \ProxyRequest\Dto\CountryRetailPrice[]|null
+     */
+    public function getCountryPrices()
+    {
+        return $this->container['countryPrices'];
+    }
+
+    /**
+     * Sets countryPrices
+     *
+     * @param \ProxyRequest\Dto\CountryRetailPrice[]|null $countryPrices countryPrices
+     *
+     * @return self
+     */
+    public function setCountryPrices($countryPrices)
+    {
+        if (is_null($countryPrices)) {
+            throw new \InvalidArgumentException('non-nullable countryPrices cannot be null');
+        }
+        $this->container['countryPrices'] = $countryPrices;
+
+        return $this;
+    }
 
     /**
      * Gets id
@@ -612,41 +632,9 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
     }
 
     /**
-     * Gets available
-     *
-     * @return int
-     */
-    public function getAvailable()
-    {
-        return $this->container['available'];
-    }
-
-    /**
-     * Sets available
-     *
-     * @param int $available available
-     *
-     * @return self
-     */
-    public function setAvailable($available)
-    {
-        if (is_null($available)) {
-            throw new \InvalidArgumentException('non-nullable available cannot be null');
-        }
-
-        if (($available < 0)) {
-            throw new \InvalidArgumentException('invalid value for $available when calling RentalTermOption., must be bigger than or equal to 0.');
-        }
-
-        $this->container['available'] = $available;
-
-        return $this;
-    }
-
-    /**
      * Gets priceTiers
      *
-     * @return array<string,mixed>[]
+     * @return \ProxyRequest\Dto\RentalPriceTier[]
      */
     public function getPriceTiers()
     {
@@ -656,7 +644,7 @@ class RentalTermOption extends \ProxyRequest\Support\AdditionalProperties implem
     /**
      * Sets priceTiers
      *
-     * @param array<string,mixed>[] $priceTiers priceTiers
+     * @param \ProxyRequest\Dto\RentalPriceTier[] $priceTiers priceTiers
      *
      * @return self
      */

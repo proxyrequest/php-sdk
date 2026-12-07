@@ -1,6 +1,6 @@
 <?php
 /**
- * CartLine
+ * IspCartGroupRequest
  *
  * PHP version 8.1
  *
@@ -32,7 +32,7 @@ use \ArrayAccess;
 use \ProxyRequest\ObjectSerializer;
 
 /**
- * CartLine Class Doc Comment
+ * IspCartGroupRequest Class Doc Comment
  *
  * @category Class
  * @package  ProxyRequest
@@ -40,7 +40,7 @@ use \ProxyRequest\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class CartLine extends \ProxyRequest\Support\AdditionalProperties implements ModelInterface, ArrayAccess, \JsonSerializable
+class IspCartGroupRequest extends \ProxyRequest\Support\AdditionalProperties implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -49,7 +49,7 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
      *
      * @var string
      */
-    protected static $openAPIModelName = 'CartLine';
+    protected static $openAPIModelName = 'IspCartGroupRequest';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -57,9 +57,8 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
      * @var string[]
      */
     protected static $openAPITypes = [
-        'quantity' => 'int',
-        'location' => '\ProxyRequest\Dto\LocationSelection',
-        'operator' => 'string'
+        'termId' => 'string',
+        'items' => '\ProxyRequest\Dto\CartLineRequest[]'
     ];
 
     /**
@@ -70,9 +69,8 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'quantity' => null,
-        'location' => null,
-        'operator' => null
+        'termId' => 'uuid',
+        'items' => null
     ];
 
     /**
@@ -81,9 +79,8 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'quantity' => false,
-        'location' => false,
-        'operator' => false
+        'termId' => false,
+        'items' => false
     ];
 
     /**
@@ -172,9 +169,8 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
      * @var string[]
      */
     protected static $attributeMap = [
-        'quantity' => 'quantity',
-        'location' => 'location',
-        'operator' => 'operator'
+        'termId' => 'term_id',
+        'items' => 'items'
     ];
 
     /**
@@ -183,9 +179,8 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
      * @var string[]
      */
     protected static $setters = [
-        'quantity' => 'setQuantity',
-        'location' => 'setLocation',
-        'operator' => 'setOperator'
+        'termId' => 'setTermId',
+        'items' => 'setItems'
     ];
 
     /**
@@ -194,9 +189,8 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
      * @var string[]
      */
     protected static $getters = [
-        'quantity' => 'getQuantity',
-        'location' => 'getLocation',
-        'operator' => 'getOperator'
+        'termId' => 'getTermId',
+        'items' => 'getItems'
     ];
 
     /**
@@ -256,9 +250,8 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('quantity', $data ?? [], null);
-        $this->setIfExists('location', $data ?? [], null);
-        $this->setIfExists('operator', $data ?? [], null);
+        $this->setIfExists('termId', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], null);
     }
 
     /**
@@ -288,24 +281,12 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
     {
         $invalidProperties = [];
 
-        if ($this->container['quantity'] === null) {
-            $invalidProperties[] = "'quantity' can't be null";
+        if ($this->container['termId'] === null) {
+            $invalidProperties[] = "'termId' can't be null";
         }
-        if (($this->container['quantity'] > 10000)) {
-            $invalidProperties[] = "invalid value for 'quantity', must be smaller than or equal to 10000.";
+        if ($this->container['items'] === null) {
+            $invalidProperties[] = "'items' can't be null";
         }
-
-        if (($this->container['quantity'] < 1)) {
-            $invalidProperties[] = "invalid value for 'quantity', must be bigger than or equal to 1.";
-        }
-
-        if ($this->container['location'] === null) {
-            $invalidProperties[] = "'location' can't be null";
-        }
-        if (!is_null($this->container['operator']) && (mb_strlen($this->container['operator']) > 100)) {
-            $invalidProperties[] = "invalid value for 'operator', the character length must be smaller than or equal to 100.";
-        }
-
         return $invalidProperties;
     }
 
@@ -322,94 +303,55 @@ class CartLine extends \ProxyRequest\Support\AdditionalProperties implements Mod
 
 
     /**
-     * Gets quantity
+     * Gets termId
      *
-     * @return int
+     * @return string
      */
-    public function getQuantity()
+    public function getTermId()
     {
-        return $this->container['quantity'];
+        return $this->container['termId'];
     }
 
     /**
-     * Sets quantity
+     * Sets termId
      *
-     * @param int $quantity quantity
+     * @param string $termId termId
      *
      * @return self
      */
-    public function setQuantity($quantity)
+    public function setTermId($termId)
     {
-        if (is_null($quantity)) {
-            throw new \InvalidArgumentException('non-nullable quantity cannot be null');
+        if (is_null($termId)) {
+            throw new \InvalidArgumentException('non-nullable termId cannot be null');
         }
-
-        if (($quantity > 10000)) {
-            throw new \InvalidArgumentException('invalid value for $quantity when calling CartLine., must be smaller than or equal to 10000.');
-        }
-        if (($quantity < 1)) {
-            throw new \InvalidArgumentException('invalid value for $quantity when calling CartLine., must be bigger than or equal to 1.');
-        }
-
-        $this->container['quantity'] = $quantity;
+        $this->container['termId'] = $termId;
 
         return $this;
     }
 
     /**
-     * Gets location
+     * Gets items
      *
-     * @return \ProxyRequest\Dto\LocationSelection
+     * @return \ProxyRequest\Dto\CartLineRequest[]
      */
-    public function getLocation()
+    public function getItems()
     {
-        return $this->container['location'];
+        return $this->container['items'];
     }
 
     /**
-     * Sets location
+     * Sets items
      *
-     * @param \ProxyRequest\Dto\LocationSelection $location location
+     * @param \ProxyRequest\Dto\CartLineRequest[] $items items
      *
      * @return self
      */
-    public function setLocation($location)
+    public function setItems($items)
     {
-        if (is_null($location)) {
-            throw new \InvalidArgumentException('non-nullable location cannot be null');
+        if (is_null($items)) {
+            throw new \InvalidArgumentException('non-nullable items cannot be null');
         }
-        $this->container['location'] = $location;
-
-        return $this;
-    }
-
-    /**
-     * Gets operator
-     *
-     * @return string|null
-     */
-    public function getOperator()
-    {
-        return $this->container['operator'];
-    }
-
-    /**
-     * Sets operator
-     *
-     * @param string|null $operator operator
-     *
-     * @return self
-     */
-    public function setOperator($operator)
-    {
-        if (is_null($operator)) {
-            throw new \InvalidArgumentException('non-nullable operator cannot be null');
-        }
-        if ((mb_strlen($operator) > 100)) {
-            throw new \InvalidArgumentException('invalid length for $operator when calling CartLine., must be smaller than or equal to 100.');
-        }
-
-        $this->container['operator'] = $operator;
+        $this->container['items'] = $items;
 
         return $this;
     }
