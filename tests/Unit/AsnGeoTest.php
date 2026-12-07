@@ -19,7 +19,7 @@ final class AsnGeoTest extends TestCase
         $legacy = ['packageId', 'code', 'countryCode', 'global', 'limit', 'name', 'offset', 'ordering', 'search', 'acceptLanguage', 'contentType'];
         foreach (['', 'WithResponse', 'WithHttpInfo', 'Async', 'AsyncWithHttpInfo', 'Request'] as $suffix) {
             $parameters = new \ReflectionMethod($resource, 'listAsns' . $suffix)->getParameters();
-            self::assertSame([...$legacy, 'includeGeo', 'impersonateUserId'], array_map(static fn(\ReflectionParameter $parameter): string => $parameter->getName(), $parameters));
+            self::assertSame([...$legacy, 'includeGeo', 'impersonateUserId', 'maxCount', 'minCount'], array_map(static fn(\ReflectionParameter $parameter): string => $parameter->getName(), $parameters));
         }
 
         $previousCall = $resource->listAsnsRequest('package', null, null, null, 5, null, null, null, null, 'uk', 'application/json');
@@ -53,5 +53,18 @@ final class AsnGeoTest extends TestCase
         self::assertSame(['us'], $record->getCountryCodes());
         self::assertCount(1, $record->getGeo());
         self::assertSame('us', $record->getGeo()[0]->getCountry()->getCode());
+    }
+
+    public function testIspCountFiltersPreservePositionalArguments(): void
+    {
+        $resource = Client::withApiKey('key')->locations();
+        $request = $resource->listIspsRequest('package', 'isp', 'us', 5, 'Provider', 2, 'name', 'query', 'uk', 'application/json', 'user', maxCount: 10, minCount: 1);
+        parse_str($request->getUri()->getQuery(), $query);
+        self::assertSame('Provider', $query['name']);
+        self::assertSame('2', $query['offset']);
+        self::assertSame('10', $query['max_count']);
+        self::assertSame('1', $query['min_count']);
+        self::assertSame('uk', $request->getHeaderLine('Accept-Language'));
+        self::assertSame('user', $request->getHeaderLine('X-Impersonate-User'));
     }
 }
