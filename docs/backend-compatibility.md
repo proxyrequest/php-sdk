@@ -1,9 +1,8 @@
 # Backend compatibility and MFA
 
-The SDK pins the unfiltered public schema and its source commit/SHA-256 under
-`openapi/`. Generation excludes the two disabled sessions-management operations:
-79 supported operations in 17 groups. `$client->sessions()` and its resource/DTOs
-are removed; proxy-generation sticky-session options remain supported.
+The SDK pins the public schema and its source commit and SHA-256 under
+`openapi/`. It exposes 124 operations across 20 API groups and excludes the two
+disabled session management operations. Proxy generation supports sticky sessions.
 
 ## Login
 

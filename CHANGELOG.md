@@ -6,6 +6,15 @@ the package uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 
+## [4.5.0] - 2026-12-07
+
+- Add ZIP-code lookup by package and postal targeting in proxy generation. ZIP codes remain strings to preserve leading zeros.
+- Add typed static and ISP rental workflows for catalog discovery, availability, checkout, renewal, and credential management. Reserve several ISP rental terms in one cart with `orders()->reserveIspCart()` and pay with the existing checkout method.
+- Refresh the public API contract and reference to cover 124 customer operations, including invoice quotes, KYC, login history, and static webhook events.
+- Existing PHP positional arguments retain their positions. See [backend compatibility and MFA](docs/backend-compatibility.md) for response-model changes.
+- Set the base URI to your deployment’s API URL ending in `/api/v1`. The new operations require a compatible backend.
+
+
 ## [4.4.2] - 2026-11-15
 
 - Correct the independent-customer traffic guide in the README: support was documented in SDK 4.4.1 and requires the corresponding PapaProxy API update.
