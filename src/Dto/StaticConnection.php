@@ -63,6 +63,7 @@ class StaticConnection extends \ProxyRequest\Support\AdditionalProperties implem
         'addressId' => 'string',
         'sourceIp' => 'string',
         'host' => 'string',
+        'countryCode' => 'string',
         'httpPort' => 'int',
         'socksPort' => 'int',
         'state' => '\ProxyRequest\Dto\StaticConnectionStateEnum',
@@ -83,6 +84,7 @@ class StaticConnection extends \ProxyRequest\Support\AdditionalProperties implem
         'addressId' => 'uuid',
         'sourceIp' => null,
         'host' => null,
+        'countryCode' => null,
         'httpPort' => null,
         'socksPort' => null,
         'state' => null,
@@ -101,6 +103,7 @@ class StaticConnection extends \ProxyRequest\Support\AdditionalProperties implem
         'addressId' => false,
         'sourceIp' => false,
         'host' => false,
+        'countryCode' => false,
         'httpPort' => true,
         'socksPort' => true,
         'state' => false,
@@ -199,6 +202,7 @@ class StaticConnection extends \ProxyRequest\Support\AdditionalProperties implem
         'addressId' => 'address_id',
         'sourceIp' => 'source_ip',
         'host' => 'host',
+        'countryCode' => 'country_code',
         'httpPort' => 'http_port',
         'socksPort' => 'socks_port',
         'state' => 'state',
@@ -217,6 +221,7 @@ class StaticConnection extends \ProxyRequest\Support\AdditionalProperties implem
         'addressId' => 'setAddressId',
         'sourceIp' => 'setSourceIp',
         'host' => 'setHost',
+        'countryCode' => 'setCountryCode',
         'httpPort' => 'setHttpPort',
         'socksPort' => 'setSocksPort',
         'state' => 'setState',
@@ -235,6 +240,7 @@ class StaticConnection extends \ProxyRequest\Support\AdditionalProperties implem
         'addressId' => 'getAddressId',
         'sourceIp' => 'getSourceIp',
         'host' => 'getHost',
+        'countryCode' => 'getCountryCode',
         'httpPort' => 'getHttpPort',
         'socksPort' => 'getSocksPort',
         'state' => 'getState',
@@ -304,6 +310,7 @@ class StaticConnection extends \ProxyRequest\Support\AdditionalProperties implem
         $this->setIfExists('addressId', $data ?? [], null);
         $this->setIfExists('sourceIp', $data ?? [], null);
         $this->setIfExists('host', $data ?? [], null);
+        $this->setIfExists('countryCode', $data ?? [], null);
         $this->setIfExists('httpPort', $data ?? [], null);
         $this->setIfExists('socksPort', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
@@ -534,6 +541,33 @@ class StaticConnection extends \ProxyRequest\Support\AdditionalProperties implem
             throw new \InvalidArgumentException('non-nullable host cannot be null');
         }
         $this->container['host'] = $host;
+
+        return $this;
+    }
+
+    /**
+     * Gets countryCode
+     *
+     * @return string|null
+     */
+    public function getCountryCode()
+    {
+        return $this->container['countryCode'];
+    }
+
+    /**
+     * Sets countryCode
+     *
+     * @param string|null $countryCode countryCode
+     *
+     * @return self
+     */
+    public function setCountryCode($countryCode)
+    {
+        if (is_null($countryCode)) {
+            throw new \InvalidArgumentException('non-nullable countryCode cannot be null');
+        }
+        $this->container['countryCode'] = $countryCode;
 
         return $this;
     }

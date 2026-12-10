@@ -18,6 +18,7 @@ final class IdempotencyPolicy
         ['POST', '#^/kyc/sessions/$#D', false],
         ['DELETE', '#^/orders/[^/]+$#D', false],
         ['POST', '#^/orders/[^/]+/checkout$#D', true],
+        ['POST', '#^/orders/[^/]+/proxy\\-password/reset$#D', false],
         ['POST', '#^/orders/[^/]+/renew$#D', true],
         ['POST', '#^/orders/[^/]+/replacement\\-requests$#D', true],
         ['POST', '#^/orders/isp\\-cart/purchase$#D', true],

@@ -107,7 +107,7 @@ checkout($id, $staticCheckoutRequest, $idempotencyKey, $acceptLanguage, $xImpers
 
 Check out a rental reservation
 
-Create one shared billing invoice for this reservation using the selected gateway, coupon and billing details. A repeated request returns the existing invoice.
+Create one shared billing invoice for this reservation. An administrator can record payment collected externally with gateway=manual, status=paid, the quoted expected_total and an idempotency key.
 
 ### Example
 
@@ -132,7 +132,7 @@ $apiInstance = new ProxyRequest\Api\OrdersResource(
     $config
 );
 $id = 'id_example'; // string
-$staticCheckoutRequest = {"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","expected_total":1,"idempotency_key":"idempotency key"}; // \ProxyRequest\Dto\StaticCheckoutRequest
+$staticCheckoutRequest = {"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","status":"pending","expected_total":1,"idempotency_key":"idempotency key","password_mode":"unique"}; // \ProxyRequest\Dto\StaticCheckoutRequest
 $idempotencyKey = 'idempotencyKey_example'; // string | Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
@@ -868,7 +868,7 @@ $apiInstance = new ProxyRequest\Api\OrdersResource(
     $config
 );
 $id = 'id_example'; // string
-$staticCheckoutRequest = {"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","expected_total":1,"idempotency_key":"idempotency key"}; // \ProxyRequest\Dto\StaticCheckoutRequest
+$staticCheckoutRequest = {"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","status":"pending","expected_total":1,"idempotency_key":"idempotency key","password_mode":"unique"}; // \ProxyRequest\Dto\StaticCheckoutRequest
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
 
@@ -983,7 +983,7 @@ quoteRenewal($id, $renewalSelectionRequest, $acceptLanguage, $xImpersonateUser):
 
 Quote order renewal
 
-Preview the complete price for a renewal, including billing adjustments, without creating an invoice.
+Preview the complete price and projected ISP expiry for a renewal without creating an invoice.
 
 ### Example
 
@@ -1008,7 +1008,7 @@ $apiInstance = new ProxyRequest\Api\OrdersResource(
     $config
 );
 $id = 'id_example'; // string
-$renewalSelectionRequest = {"term_id":"550e8400-e29b-41d4-a716-446655440001","endpoint_ids":["550e8400-e29b-41d4-a716-446655440001"],"all_endpoints":false,"invoice":{"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code"}}; // \ProxyRequest\Dto\RenewalSelectionRequest
+$renewalSelectionRequest = {"term_id":"550e8400-e29b-41d4-a716-446655440001","endpoint_ids":["550e8400-e29b-41d4-a716-446655440001"],"all_endpoints":false,"invoice":{"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","status":"pending"}}; // \ProxyRequest\Dto\RenewalSelectionRequest
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
 
@@ -1054,7 +1054,7 @@ renew($id, $renewalRequestRequest, $idempotencyKey, $acceptLanguage, $xImpersona
 
 Renew an order
 
-Create an invoice on this order for selected IPs or all eligible IPs. The idempotency key prevents repeated charges.
+Create an invoice for the selected or all eligible IPs. An administrator can record external payment with invoice.gateway=manual, invoice.status=paid, the quoted expected_total and an idempotency key.
 
 ### Example
 
@@ -1079,7 +1079,7 @@ $apiInstance = new ProxyRequest\Api\OrdersResource(
     $config
 );
 $id = 'id_example'; // string
-$renewalRequestRequest = {"term_id":"550e8400-e29b-41d4-a716-446655440001","endpoint_ids":["550e8400-e29b-41d4-a716-446655440001"],"all_endpoints":false,"invoice":{"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code"},"idempotency_key":"idempotency key","expected_total":1}; // \ProxyRequest\Dto\RenewalRequestRequest
+$renewalRequestRequest = {"term_id":"550e8400-e29b-41d4-a716-446655440001","endpoint_ids":["550e8400-e29b-41d4-a716-446655440001"],"all_endpoints":false,"invoice":{"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","status":"pending"},"idempotency_key":"idempotency key","expected_total":1}; // \ProxyRequest\Dto\RenewalRequestRequest
 $idempotencyKey = 'idempotencyKey_example'; // string | Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
@@ -1271,7 +1271,7 @@ reserveIspCart($ispCartPurchaseRequest, $idempotencyKey, $acceptLanguage, $xImpe
 
 Reserve an ISP cart
 
-Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the complete cart.
+Reserve every rental term in one transaction. Use the top-level order ID to check out or cancel the complete cart. The orders list contains the anchor and its members with the locations and unit prices recorded at reservation.
 
 ### Example
 
@@ -1295,7 +1295,7 @@ $apiInstance = new ProxyRequest\Api\OrdersResource(
     new GuzzleHttp\Client(),
     $config
 );
-$ispCartPurchaseRequest = {"groups":[{"term_id":"550e8400-e29b-41d4-a716-446655440001","items":[{"quantity":1,"location":{"operator":"operator","country_code":"us","region_id":"550e8400-e29b-41d4-a716-446655440001","city_id":"550e8400-e29b-41d4-a716-446655440001"},"operator":"operator"}]}],"idempotency_key":"idempotency key"}; // \ProxyRequest\Dto\IspCartPurchaseRequest
+$ispCartPurchaseRequest = {"independent_credentials":true,"groups":[{"term_id":"550e8400-e29b-41d4-a716-446655440001","items":[{"quantity":1,"location":{"operator":"operator","country_code":"us","region_id":"550e8400-e29b-41d4-a716-446655440001","city_id":"550e8400-e29b-41d4-a716-446655440001"},"operator":"operator"}]}],"idempotency_key":"idempotency key"}; // \ProxyRequest\Dto\IspCartPurchaseRequest
 $idempotencyKey = 'idempotencyKey_example'; // string | Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
@@ -1406,7 +1406,7 @@ try {
 ## `resetProxyPassword()`
 
 ```php
-resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId): \ProxyRequest\Dto\ProxyPasswordResetResponse
+resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey): \ProxyRequest\Dto\ProxyPasswordResetResponse
 ```
 
 Rotate the password for a static rental order
@@ -1436,12 +1436,13 @@ $apiInstance = new ProxyRequest\Api\OrdersResource(
     $config
 );
 $id = 'id_example'; // string
+$idempotencyKey = 'idempotencyKey_example'; // string | Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.
 $endpointId = 'endpointId_example'; // string | Select one credential group.
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
 
 try {
-    $result = $apiInstance->resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId);
+    $result = $apiInstance->resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersResource->resetProxyPassword: ', $e->getMessage(), PHP_EOL;
@@ -1453,6 +1454,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**|  | |
+| **idempotencyKey** | **string**| Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. | [optional] |
 | **endpointId** | **string**| Select one credential group. | [optional] |
 | **acceptLanguage** | **string**| Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. | [optional] [default to &#39;en&#39;] |
 | **xImpersonateUser** | **string**| Act as this reseller for this request only. Requires a superuser Static API key. | [optional] |

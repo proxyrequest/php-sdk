@@ -6,6 +6,13 @@ the package uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 
+## [4.6.0] - 2026-12-10
+
+- Support independently managed ISP credentials with either unique initial passwords or one shared initial password. The reservation returns the child orders and their lines.
+- Support administrator checkout and renewal for payments collected externally. Renewal quotes include projected ISP expiry dates when available.
+- Add an optional idempotency key for password rotation and include country codes in static connection responses.
+
+
 ## [4.5.0] - 2026-12-07
 
 - Add ZIP-code lookup by package and postal targeting in proxy generation. ZIP codes remain strings to preserve leading zeros.

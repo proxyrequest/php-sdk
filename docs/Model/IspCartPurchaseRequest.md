@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**independentCredentials** | **bool** |  | [optional]
 **groups** | [**\ProxyRequest\Dto\IspCartGroupRequest[]**](IspCartGroupRequest.md) |  |
 **idempotencyKey** | **string** |  |
 

@@ -57,8 +57,10 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
      * @var string[]
      */
     protected static $openAPITypes = [
+        'independentCredentials' => 'bool',
         'orderId' => 'string',
-        'reservedUntil' => '\DateTime'
+        'reservedUntil' => '\DateTime',
+        'orders' => '\ProxyRequest\Dto\IspCartReservedOrder[]'
     ];
 
     /**
@@ -69,8 +71,10 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'independentCredentials' => null,
         'orderId' => 'uuid',
-        'reservedUntil' => 'date-time'
+        'reservedUntil' => 'date-time',
+        'orders' => null
     ];
 
     /**
@@ -79,8 +83,10 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'independentCredentials' => false,
         'orderId' => false,
-        'reservedUntil' => false
+        'reservedUntil' => false,
+        'orders' => false
     ];
 
     /**
@@ -169,8 +175,10 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
      * @var string[]
      */
     protected static $attributeMap = [
+        'independentCredentials' => 'independent_credentials',
         'orderId' => 'order_id',
-        'reservedUntil' => 'reserved_until'
+        'reservedUntil' => 'reserved_until',
+        'orders' => 'orders'
     ];
 
     /**
@@ -179,8 +187,10 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
      * @var string[]
      */
     protected static $setters = [
+        'independentCredentials' => 'setIndependentCredentials',
         'orderId' => 'setOrderId',
-        'reservedUntil' => 'setReservedUntil'
+        'reservedUntil' => 'setReservedUntil',
+        'orders' => 'setOrders'
     ];
 
     /**
@@ -189,8 +199,10 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
      * @var string[]
      */
     protected static $getters = [
+        'independentCredentials' => 'getIndependentCredentials',
         'orderId' => 'getOrderId',
-        'reservedUntil' => 'getReservedUntil'
+        'reservedUntil' => 'getReservedUntil',
+        'orders' => 'getOrders'
     ];
 
     /**
@@ -250,8 +262,10 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('independentCredentials', $data ?? [], null);
         $this->setIfExists('orderId', $data ?? [], null);
         $this->setIfExists('reservedUntil', $data ?? [], null);
+        $this->setIfExists('orders', $data ?? [], null);
     }
 
     /**
@@ -287,6 +301,9 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
         if ($this->container['reservedUntil'] === null) {
             $invalidProperties[] = "'reservedUntil' can't be null";
         }
+        if ($this->container['orders'] === null) {
+            $invalidProperties[] = "'orders' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -301,6 +318,33 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets independentCredentials
+     *
+     * @return bool|null
+     */
+    public function getIndependentCredentials()
+    {
+        return $this->container['independentCredentials'];
+    }
+
+    /**
+     * Sets independentCredentials
+     *
+     * @param bool|null $independentCredentials independentCredentials
+     *
+     * @return self
+     */
+    public function setIndependentCredentials($independentCredentials)
+    {
+        if (is_null($independentCredentials)) {
+            throw new \InvalidArgumentException('non-nullable independentCredentials cannot be null');
+        }
+        $this->container['independentCredentials'] = $independentCredentials;
+
+        return $this;
+    }
 
     /**
      * Gets orderId
@@ -352,6 +396,33 @@ class IspCartReservation extends \ProxyRequest\Support\AdditionalProperties impl
             throw new \InvalidArgumentException('non-nullable reservedUntil cannot be null');
         }
         $this->container['reservedUntil'] = $reservedUntil;
+
+        return $this;
+    }
+
+    /**
+     * Gets orders
+     *
+     * @return \ProxyRequest\Dto\IspCartReservedOrder[]
+     */
+    public function getOrders()
+    {
+        return $this->container['orders'];
+    }
+
+    /**
+     * Sets orders
+     *
+     * @param \ProxyRequest\Dto\IspCartReservedOrder[] $orders orders
+     *
+     * @return self
+     */
+    public function setOrders($orders)
+    {
+        if (is_null($orders)) {
+            throw new \InvalidArgumentException('non-nullable orders cannot be null');
+        }
+        $this->container['orders'] = $orders;
 
         return $this;
     }

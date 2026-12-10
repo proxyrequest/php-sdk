@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **addressId** | **string** |  |
 **sourceIp** | **string** |  |
 **host** | **string** |  |
+**countryCode** | **string** |  | [optional]
 **httpPort** | **int** |  |
 **socksPort** | **int** |  |
 **state** | [**\ProxyRequest\Dto\StaticConnectionStateEnum**](StaticConnectionStateEnum.md) |  |

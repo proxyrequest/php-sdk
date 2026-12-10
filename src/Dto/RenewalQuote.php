@@ -60,7 +60,9 @@ class RenewalQuote extends \ProxyRequest\Support\AdditionalProperties implements
         'total' => 'int',
         'currency' => 'string',
         'endpointIds' => 'string[]',
-        'quantity' => 'int'
+        'quantity' => 'int',
+        'extendedUntil' => '\DateTime',
+        'extendedUntilLatest' => '\DateTime'
     ];
 
     /**
@@ -74,7 +76,9 @@ class RenewalQuote extends \ProxyRequest\Support\AdditionalProperties implements
         'total' => null,
         'currency' => null,
         'endpointIds' => 'uuid',
-        'quantity' => null
+        'quantity' => null,
+        'extendedUntil' => 'date-time',
+        'extendedUntilLatest' => 'date-time'
     ];
 
     /**
@@ -86,7 +90,9 @@ class RenewalQuote extends \ProxyRequest\Support\AdditionalProperties implements
         'total' => false,
         'currency' => false,
         'endpointIds' => false,
-        'quantity' => false
+        'quantity' => false,
+        'extendedUntil' => false,
+        'extendedUntilLatest' => false
     ];
 
     /**
@@ -178,7 +184,9 @@ class RenewalQuote extends \ProxyRequest\Support\AdditionalProperties implements
         'total' => 'total',
         'currency' => 'currency',
         'endpointIds' => 'endpoint_ids',
-        'quantity' => 'quantity'
+        'quantity' => 'quantity',
+        'extendedUntil' => 'extended_until',
+        'extendedUntilLatest' => 'extended_until_latest'
     ];
 
     /**
@@ -190,7 +198,9 @@ class RenewalQuote extends \ProxyRequest\Support\AdditionalProperties implements
         'total' => 'setTotal',
         'currency' => 'setCurrency',
         'endpointIds' => 'setEndpointIds',
-        'quantity' => 'setQuantity'
+        'quantity' => 'setQuantity',
+        'extendedUntil' => 'setExtendedUntil',
+        'extendedUntilLatest' => 'setExtendedUntilLatest'
     ];
 
     /**
@@ -202,7 +212,9 @@ class RenewalQuote extends \ProxyRequest\Support\AdditionalProperties implements
         'total' => 'getTotal',
         'currency' => 'getCurrency',
         'endpointIds' => 'getEndpointIds',
-        'quantity' => 'getQuantity'
+        'quantity' => 'getQuantity',
+        'extendedUntil' => 'getExtendedUntil',
+        'extendedUntilLatest' => 'getExtendedUntilLatest'
     ];
 
     /**
@@ -266,6 +278,8 @@ class RenewalQuote extends \ProxyRequest\Support\AdditionalProperties implements
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('endpointIds', $data ?? [], null);
         $this->setIfExists('quantity', $data ?? [], null);
+        $this->setIfExists('extendedUntil', $data ?? [], null);
+        $this->setIfExists('extendedUntilLatest', $data ?? [], null);
     }
 
     /**
@@ -444,6 +458,60 @@ class RenewalQuote extends \ProxyRequest\Support\AdditionalProperties implements
         }
 
         $this->container['quantity'] = $quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets extendedUntil
+     *
+     * @return \DateTime|null
+     */
+    public function getExtendedUntil()
+    {
+        return $this->container['extendedUntil'];
+    }
+
+    /**
+     * Sets extendedUntil
+     *
+     * @param \DateTime|null $extendedUntil Earliest projected ISP rental expiry after renewal.
+     *
+     * @return self
+     */
+    public function setExtendedUntil($extendedUntil)
+    {
+        if (is_null($extendedUntil)) {
+            throw new \InvalidArgumentException('non-nullable extendedUntil cannot be null');
+        }
+        $this->container['extendedUntil'] = $extendedUntil;
+
+        return $this;
+    }
+
+    /**
+     * Gets extendedUntilLatest
+     *
+     * @return \DateTime|null
+     */
+    public function getExtendedUntilLatest()
+    {
+        return $this->container['extendedUntilLatest'];
+    }
+
+    /**
+     * Sets extendedUntilLatest
+     *
+     * @param \DateTime|null $extendedUntilLatest Latest projected ISP rental expiry, if it differs from the earliest.
+     *
+     * @return self
+     */
+    public function setExtendedUntilLatest($extendedUntilLatest)
+    {
+        if (is_null($extendedUntilLatest)) {
+            throw new \InvalidArgumentException('non-nullable extendedUntilLatest cannot be null');
+        }
+        $this->container['extendedUntilLatest'] = $extendedUntilLatest;
 
         return $this;
     }
