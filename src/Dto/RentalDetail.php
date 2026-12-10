@@ -78,6 +78,7 @@ class RentalDetail extends \ProxyRequest\Support\AdditionalProperties implements
         'reservedUntil' => '\DateTime',
         'terms' => '\ProxyRequest\Dto\RentalDetailTerm[]',
         'invoices' => '\ProxyRequest\Dto\RentalDetailInvoice[]',
+        'independentCredentials' => 'bool',
         'credentialMode' => '\ProxyRequest\Dto\CredentialModeEnum',
         'capabilities' => 'array<string,bool>',
         'username' => 'string',
@@ -115,6 +116,7 @@ class RentalDetail extends \ProxyRequest\Support\AdditionalProperties implements
         'reservedUntil' => 'date-time',
         'terms' => null,
         'invoices' => null,
+        'independentCredentials' => null,
         'credentialMode' => null,
         'capabilities' => null,
         'username' => null,
@@ -150,6 +152,7 @@ class RentalDetail extends \ProxyRequest\Support\AdditionalProperties implements
         'reservedUntil' => true,
         'terms' => false,
         'invoices' => false,
+        'independentCredentials' => false,
         'credentialMode' => false,
         'capabilities' => false,
         'username' => false,
@@ -265,6 +268,7 @@ class RentalDetail extends \ProxyRequest\Support\AdditionalProperties implements
         'reservedUntil' => 'reserved_until',
         'terms' => 'terms',
         'invoices' => 'invoices',
+        'independentCredentials' => 'independent_credentials',
         'credentialMode' => 'credential_mode',
         'capabilities' => 'capabilities',
         'username' => 'username',
@@ -300,6 +304,7 @@ class RentalDetail extends \ProxyRequest\Support\AdditionalProperties implements
         'reservedUntil' => 'setReservedUntil',
         'terms' => 'setTerms',
         'invoices' => 'setInvoices',
+        'independentCredentials' => 'setIndependentCredentials',
         'credentialMode' => 'setCredentialMode',
         'capabilities' => 'setCapabilities',
         'username' => 'setUsername',
@@ -335,6 +340,7 @@ class RentalDetail extends \ProxyRequest\Support\AdditionalProperties implements
         'reservedUntil' => 'getReservedUntil',
         'terms' => 'getTerms',
         'invoices' => 'getInvoices',
+        'independentCredentials' => 'getIndependentCredentials',
         'credentialMode' => 'getCredentialMode',
         'capabilities' => 'getCapabilities',
         'username' => 'getUsername',
@@ -421,6 +427,7 @@ class RentalDetail extends \ProxyRequest\Support\AdditionalProperties implements
         $this->setIfExists('reservedUntil', $data ?? [], null);
         $this->setIfExists('terms', $data ?? [], null);
         $this->setIfExists('invoices', $data ?? [], null);
+        $this->setIfExists('independentCredentials', $data ?? [], null);
         $this->setIfExists('credentialMode', $data ?? [], null);
         $this->setIfExists('capabilities', $data ?? [], null);
         $this->setIfExists('username', $data ?? [], null);
@@ -1134,6 +1141,33 @@ class RentalDetail extends \ProxyRequest\Support\AdditionalProperties implements
             throw new \InvalidArgumentException('non-nullable invoices cannot be null');
         }
         $this->container['invoices'] = $invoices;
+
+        return $this;
+    }
+
+    /**
+     * Gets independentCredentials
+     *
+     * @return bool|null
+     */
+    public function getIndependentCredentials()
+    {
+        return $this->container['independentCredentials'];
+    }
+
+    /**
+     * Sets independentCredentials
+     *
+     * @param bool|null $independentCredentials independentCredentials
+     *
+     * @return self
+     */
+    public function setIndependentCredentials($independentCredentials)
+    {
+        if (is_null($independentCredentials)) {
+            throw new \InvalidArgumentException('non-nullable independentCredentials cannot be null');
+        }
+        $this->container['independentCredentials'] = $independentCredentials;
 
         return $this;
     }

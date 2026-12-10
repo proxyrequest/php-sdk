@@ -19,8 +19,13 @@ use ProxyRequest\Dto\IspCartGroupRequest;
 use ProxyRequest\Dto\IspCartPurchaseRequest;
 use ProxyRequest\Dto\IspCartReservation;
 use ProxyRequest\Dto\LocationSelectionRequest;
+use ProxyRequest\Dto\PasswordModeEnum;
 use ProxyRequest\Dto\PurchaseMutationRequest;
+use ProxyRequest\Dto\RenewalCheckoutRequest;
+use ProxyRequest\Dto\RenewalRequestRequest;
+use ProxyRequest\Dto\RenewalSelectionRequest;
 use ProxyRequest\Dto\ResetPasswordRequest;
+use ProxyRequest\Dto\StaticCheckoutRequest;
 
 final class StaticRentalsTest extends TestCase
 {
@@ -95,6 +100,7 @@ final class StaticRentalsTest extends TestCase
             'location' => new LocationSelectionRequest(['countryCode' => 'us']),
         ]);
         $request = new IspCartPurchaseRequest([
+            'independentCredentials' => true,
             'groups' => [
                 new IspCartGroupRequest(['termId' => $firstTerm, 'items' => [$line]]),
                 new IspCartGroupRequest(['termId' => $secondTerm, 'items' => [$line]]),
@@ -107,6 +113,17 @@ final class StaticRentalsTest extends TestCase
             new Response(201, ['Idempotency-Replayed' => 'true'], json_encode([
                 'order_id' => $orderId,
                 'reserved_until' => '2026-07-01T12:30:00Z',
+                'independent_credentials' => true,
+                'orders' => [[
+                    'order_id' => $orderId,
+                    'term_id' => $firstTerm,
+                    'quantity' => 2,
+                    'items' => [[
+                        'quantity' => 2,
+                        'location' => ['country_code' => 'us'],
+                        'unit_price_cents' => 150,
+                    ]],
+                ]],
             ], JSON_THROW_ON_ERROR)),
             new Response(409, [], '{"code":"idempotency_conflict"}'),
         ]);
@@ -118,8 +135,14 @@ final class StaticRentalsTest extends TestCase
         self::assertSame(201, $response->statusCode);
         self::assertTrue($response->idempotencyReplayed());
         self::assertInstanceOf(IspCartReservation::class, $response->data);
+        self::assertTrue($response->data->getIndependentCredentials());
         self::assertSame($orderId, $response->data->getOrderId());
         self::assertSame('2026-07-01T12:30:00+00:00', $response->data->getReservedUntil()->format(DATE_ATOM));
+        $reservedOrder = $response->data->getOrders()[0];
+        self::assertSame($orderId, $reservedOrder->getOrderId());
+        self::assertSame($firstTerm, $reservedOrder->getTermId());
+        self::assertSame(150, $reservedOrder->getItems()[0]->getUnitPriceCents());
+        self::assertSame('us', $reservedOrder->getItems()[0]->getLocation()->getCountryCode());
         self::assertCount(2, $history);
 
         $initial = $history[0]['request'];
@@ -131,6 +154,7 @@ final class StaticRentalsTest extends TestCase
         self::assertSame((string) $initial->getBody(), (string) $retried->getBody());
         $body = json_decode((string) $initial->getBody(), true, flags: JSON_THROW_ON_ERROR);
         self::assertSame($key, $body['idempotency_key']);
+        self::assertTrue($body['independent_credentials']);
         self::assertSame([$firstTerm, $secondTerm], array_column($body['groups'], 'term_id'));
         self::assertSame(['quantity' => 2, 'location' => ['country_code' => 'us']], $body['groups'][0]['items'][0]);
 
@@ -145,6 +169,58 @@ final class StaticRentalsTest extends TestCase
             self::assertSame($key, $exception->getIdempotencyKey());
         }
         self::assertCount(3, $history);
+    }
+
+    public function testCheckoutSerializesBothPasswordModesAndExternalPayment(): void
+    {
+        $orders = Client::withApiKey('key')->orders();
+
+        foreach ([PasswordModeEnum::UNIQUE, PasswordModeEnum::SHARED] as $mode) {
+            $request = $orders->checkoutRequest('order-1', new StaticCheckoutRequest([
+                'gateway' => 'manual',
+                'status' => 'paid',
+                'expectedTotal' => 300,
+                'passwordMode' => $mode,
+            ]), idempotencyKey: 'checkout-key');
+            self::assertSame('checkout-key', $request->getHeaderLine('Idempotency-Key'));
+            self::assertEquals([
+                'gateway' => 'manual',
+                'status' => 'paid',
+                'expected_total' => 300,
+                'password_mode' => $mode,
+            ], json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR));
+        }
+
+        $request = $orders->checkoutRequest('order-1', new StaticCheckoutRequest(['gateway' => 'wallet']));
+        self::assertSame(['gateway' => 'wallet'], json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR));
+        $cart = new IspCartPurchaseRequest(['groups' => [], 'idempotencyKey' => 'cart-key']);
+        $request = $orders->reserveIspCartRequest($cart);
+        self::assertArrayNotHasKey('independent_credentials', json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR));
+    }
+
+    public function testRenewalExposesProjectedDatesAndSerializesExternalPayment(): void
+    {
+        $mock = new MockHandler([
+            new Response(200, [], '{"total":150,"currency":"USD","extended_until":"2026-12-31T12:00:00Z","extended_until_latest":"2027-01-01T12:00:00Z"}'),
+        ]);
+        $orders = self::client(HandlerStack::create($mock))->orders();
+        $selection = ['termId' => 'term-1', 'endpointIds' => ['endpoint-1']];
+        $quote = $orders->quoteRenewal('order-1', new RenewalSelectionRequest([
+            ...$selection,
+            'invoice' => new RenewalCheckoutRequest(['gateway' => 'manual']),
+        ]));
+        self::assertSame('2026-12-31T12:00:00+00:00', $quote->getExtendedUntil()->format(DATE_ATOM));
+        self::assertSame('2027-01-01T12:00:00+00:00', $quote->getExtendedUntilLatest()->format(DATE_ATOM));
+
+        $request = $orders->renewRequest('order-1', new RenewalRequestRequest([
+            ...$selection,
+            'invoice' => new RenewalCheckoutRequest(['gateway' => 'manual', 'status' => 'paid']),
+            'expectedTotal' => $quote->getTotal(),
+        ]), idempotencyKey: 'renewal-key');
+        $body = json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame('renewal-key', $request->getHeaderLine('Idempotency-Key'));
+        self::assertSame(['gateway' => 'manual', 'status' => 'paid'], $body['invoice']);
+        self::assertSame(150, $body['expected_total']);
     }
 
     public function testRotateAnEndpointCredentialGroupAndReadItsStatus(): void
@@ -163,10 +239,11 @@ final class StaticRentalsTest extends TestCase
         self::assertSame('fr', $mock->getLastRequest()->getHeaderLine('Accept-Language'));
         self::assertSame('user-1', $mock->getLastRequest()->getHeaderLine('X-Impersonate-User'));
 
-        $queued = $orders->resetProxyPasswordWithResponse('order-1', endpointId: 'endpoint-1');
+        $queued = $orders->resetProxyPasswordWithResponse('order-1', endpointId: 'endpoint-1', idempotencyKey: 'rotate-key');
         self::assertSame(202, $queued->statusCode);
         self::assertTrue($queued->data->getSuccess());
         self::assertSame('endpoint_id=endpoint-1', $mock->getLastRequest()->getUri()->getQuery());
+        self::assertSame('rotate-key', $mock->getLastRequest()->getHeaderLine('Idempotency-Key'));
 
         $endpoint = $client->staticProxies()->getEndpointAsync('endpoint-1')->wait();
         self::assertSame('succeeded', $endpoint->getPasswordRotationStatus());

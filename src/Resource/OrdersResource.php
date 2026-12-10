@@ -4660,6 +4660,7 @@ class OrdersResource
      * Rotate the password for a static rental order
      *
      * @param  string $id id (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
@@ -4669,9 +4670,9 @@ class OrdersResource
      * @throws \InvalidArgumentException
      * @return \ProxyRequest\Dto\ProxyPasswordResetResponse|\ProxyRequest\Dto\ProxyPasswordResetResponse|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response
      */
-    public function resetProxyPassword($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)
+    public function resetProxyPassword($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
     {
-        list($response) = $this->resetProxyPasswordWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId);
+        list($response) = $this->resetProxyPasswordWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey);
         return $response;
     }
 
@@ -4680,9 +4681,9 @@ class OrdersResource
      *
      * @return \ProxyRequest\ApiResponse
      */
-    public function resetProxyPasswordWithResponse($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null): \ProxyRequest\ApiResponse
+    public function resetProxyPasswordWithResponse($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null): \ProxyRequest\ApiResponse
     {
-        return \ProxyRequest\ApiResponse::fromHttpInfo($this->resetProxyPasswordWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId));
+        return \ProxyRequest\ApiResponse::fromHttpInfo($this->resetProxyPasswordWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey));
     }
 
     /**
@@ -4691,6 +4692,7 @@ class OrdersResource
      * Rotate the password for a static rental order
      *
      * @param  string $id (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
@@ -4700,9 +4702,9 @@ class OrdersResource
      * @throws \InvalidArgumentException
      * @return array of \ProxyRequest\Dto\ProxyPasswordResetResponse|\ProxyRequest\Dto\ProxyPasswordResetResponse|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function resetProxyPasswordWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)
+    public function resetProxyPasswordWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
     {
-        $request = $this->resetProxyPasswordRequest($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId);
+        $request = $this->resetProxyPasswordRequest($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey);
         return \ProxyRequest\Support\ResponseHandler::send($this->client, $request, $this->createHttpClientOption(), array (
   200 => '\\ProxyRequest\\Dto\\ProxyPasswordResetResponse',
   202 => '\\ProxyRequest\\Dto\\ProxyPasswordResetResponse',
@@ -4715,6 +4717,7 @@ class OrdersResource
      * Rotate the password for a static rental order
      *
      * @param  string $id (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
@@ -4723,9 +4726,9 @@ class OrdersResource
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resetProxyPasswordAsync($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)
+    public function resetProxyPasswordAsync($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
     {
-        return $this->resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId)
+        return $this->resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4739,6 +4742,7 @@ class OrdersResource
      * Rotate the password for a static rental order
      *
      * @param  string $id (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
@@ -4747,9 +4751,9 @@ class OrdersResource
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)
+    public function resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
     {
-        $request = $this->resetProxyPasswordRequest($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId);
+        $request = $this->resetProxyPasswordRequest($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey);
         return \ProxyRequest\Support\ResponseHandler::sendAsync($this->client, $request, $this->createHttpClientOption(), array (
   200 => '\\ProxyRequest\\Dto\\ProxyPasswordResetResponse',
   202 => '\\ProxyRequest\\Dto\\ProxyPasswordResetResponse',
@@ -4760,6 +4764,7 @@ class OrdersResource
      * Create request for operation 'resetProxyPassword'
      *
      * @param  string $id (required)
+     * @param  string|null $idempotencyKey Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body. (optional)
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
@@ -4768,7 +4773,7 @@ class OrdersResource
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function resetProxyPasswordRequest($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)
+    public function resetProxyPasswordRequest($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
     {
 
         // verify the required parameter 'id' is set
@@ -4776,6 +4781,13 @@ class OrdersResource
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling resetProxyPassword'
             );
+        }
+
+        if ($idempotencyKey !== null && strlen($idempotencyKey) > 128) {
+            throw new \InvalidArgumentException('invalid length for "$idempotencyKey" when calling OrdersResource.resetProxyPassword, must be smaller than or equal to 128.');
+        }
+        if ($idempotencyKey !== null && strlen($idempotencyKey) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotencyKey" when calling OrdersResource.resetProxyPassword, must be bigger than or equal to 1.');
         }
 
 
@@ -4799,6 +4811,10 @@ class OrdersResource
             false // required
         ) ?? []);
 
+        // header params
+        if ($idempotencyKey !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotencyKey);
+        }
         // header params
         if ($acceptLanguage !== null) {
             $headerParams['Accept-Language'] = ObjectSerializer::toHeaderValue($acceptLanguage);

@@ -97,6 +97,8 @@ docs/Model/InvoicesCreate502Response.md
 docs/Model/IspCartGroupRequest.md
 docs/Model/IspCartPurchaseRequest.md
 docs/Model/IspCartReservation.md
+docs/Model/IspCartReservedLine.md
+docs/Model/IspCartReservedOrder.md
 docs/Model/KindEnum.md
 docs/Model/KycProviderEnum.md
 docs/Model/LanguageEnum.md
@@ -157,6 +159,7 @@ docs/Model/PaginatedRegionList.md
 docs/Model/PaginatedRewardList.md
 docs/Model/PaginatedUserList.md
 docs/Model/PaginatedWebhookList.md
+docs/Model/PasswordModeEnum.md
 docs/Model/PasswordRecoveryResponse.md
 docs/Model/PasswordResetInputRequest.md
 docs/Model/PasswordRotationStatusEnum.md
@@ -351,6 +354,8 @@ src/Dto/InvoicesCreate502Response.php
 src/Dto/IspCartGroupRequest.php
 src/Dto/IspCartPurchaseRequest.php
 src/Dto/IspCartReservation.php
+src/Dto/IspCartReservedLine.php
+src/Dto/IspCartReservedOrder.php
 src/Dto/KindEnum.php
 src/Dto/KycProviderEnum.php
 src/Dto/LanguageEnum.php
@@ -412,6 +417,7 @@ src/Dto/PaginatedRegionList.php
 src/Dto/PaginatedRewardList.php
 src/Dto/PaginatedUserList.php
 src/Dto/PaginatedWebhookList.php
+src/Dto/PasswordModeEnum.php
 src/Dto/PasswordRecoveryResponse.php
 src/Dto/PasswordResetInputRequest.php
 src/Dto/PasswordRotationStatusEnum.php

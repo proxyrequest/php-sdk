@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **reservedUntil** | **\DateTime** |  |
 **terms** | [**\ProxyRequest\Dto\RentalDetailTerm[]**](RentalDetailTerm.md) |  |
 **invoices** | [**\ProxyRequest\Dto\RentalDetailInvoice[]**](RentalDetailInvoice.md) |  |
+**independentCredentials** | **bool** |  | [optional]
 **credentialMode** | [**\ProxyRequest\Dto\CredentialModeEnum**](CredentialModeEnum.md) |  |
 **capabilities** | **array<string,bool>** |  |
 **username** | **string** |  | [optional]

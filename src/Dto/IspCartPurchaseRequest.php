@@ -57,6 +57,7 @@ class IspCartPurchaseRequest extends \ProxyRequest\Support\AdditionalProperties 
      * @var string[]
      */
     protected static $openAPITypes = [
+        'independentCredentials' => 'bool',
         'groups' => '\ProxyRequest\Dto\IspCartGroupRequest[]',
         'idempotencyKey' => 'string'
     ];
@@ -69,6 +70,7 @@ class IspCartPurchaseRequest extends \ProxyRequest\Support\AdditionalProperties 
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'independentCredentials' => null,
         'groups' => null,
         'idempotencyKey' => null
     ];
@@ -79,6 +81,7 @@ class IspCartPurchaseRequest extends \ProxyRequest\Support\AdditionalProperties 
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'independentCredentials' => false,
         'groups' => false,
         'idempotencyKey' => false
     ];
@@ -169,6 +172,7 @@ class IspCartPurchaseRequest extends \ProxyRequest\Support\AdditionalProperties 
      * @var string[]
      */
     protected static $attributeMap = [
+        'independentCredentials' => 'independent_credentials',
         'groups' => 'groups',
         'idempotencyKey' => 'idempotency_key'
     ];
@@ -179,6 +183,7 @@ class IspCartPurchaseRequest extends \ProxyRequest\Support\AdditionalProperties 
      * @var string[]
      */
     protected static $setters = [
+        'independentCredentials' => 'setIndependentCredentials',
         'groups' => 'setGroups',
         'idempotencyKey' => 'setIdempotencyKey'
     ];
@@ -189,6 +194,7 @@ class IspCartPurchaseRequest extends \ProxyRequest\Support\AdditionalProperties 
      * @var string[]
      */
     protected static $getters = [
+        'independentCredentials' => 'getIndependentCredentials',
         'groups' => 'getGroups',
         'idempotencyKey' => 'getIdempotencyKey'
     ];
@@ -250,6 +256,7 @@ class IspCartPurchaseRequest extends \ProxyRequest\Support\AdditionalProperties 
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('independentCredentials', $data ?? [], null);
         $this->setIfExists('groups', $data ?? [], null);
         $this->setIfExists('idempotencyKey', $data ?? [], null);
     }
@@ -309,6 +316,33 @@ class IspCartPurchaseRequest extends \ProxyRequest\Support\AdditionalProperties 
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets independentCredentials
+     *
+     * @return bool|null
+     */
+    public function getIndependentCredentials()
+    {
+        return $this->container['independentCredentials'];
+    }
+
+    /**
+     * Sets independentCredentials
+     *
+     * @param bool|null $independentCredentials independentCredentials
+     *
+     * @return self
+     */
+    public function setIndependentCredentials($independentCredentials)
+    {
+        if (is_null($independentCredentials)) {
+            throw new \InvalidArgumentException('non-nullable independentCredentials cannot be null');
+        }
+        $this->container['independentCredentials'] = $independentCredentials;
+
+        return $this;
+    }
 
     /**
      * Gets groups

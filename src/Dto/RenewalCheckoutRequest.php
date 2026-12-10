@@ -65,7 +65,8 @@ class RenewalCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties 
         'gateway' => '\ProxyRequest\Dto\InvoiceCreateRequestGatewayEnum',
         'cryptoCurrency' => '\ProxyRequest\Dto\CryptoCurrencyEnum',
         'paymentCurrency' => 'string',
-        'couponCode' => 'string'
+        'couponCode' => 'string',
+        'status' => '\ProxyRequest\Dto\InvoiceCreateRequestStatusEnum'
     ];
 
     /**
@@ -83,7 +84,8 @@ class RenewalCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties 
         'gateway' => null,
         'cryptoCurrency' => null,
         'paymentCurrency' => null,
-        'couponCode' => null
+        'couponCode' => null,
+        'status' => null
     ];
 
     /**
@@ -99,7 +101,8 @@ class RenewalCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties 
         'gateway' => false,
         'cryptoCurrency' => false,
         'paymentCurrency' => false,
-        'couponCode' => false
+        'couponCode' => false,
+        'status' => false
     ];
 
     /**
@@ -195,7 +198,8 @@ class RenewalCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties 
         'gateway' => 'gateway',
         'cryptoCurrency' => 'crypto_currency',
         'paymentCurrency' => 'payment_currency',
-        'couponCode' => 'coupon_code'
+        'couponCode' => 'coupon_code',
+        'status' => 'status'
     ];
 
     /**
@@ -211,7 +215,8 @@ class RenewalCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties 
         'gateway' => 'setGateway',
         'cryptoCurrency' => 'setCryptoCurrency',
         'paymentCurrency' => 'setPaymentCurrency',
-        'couponCode' => 'setCouponCode'
+        'couponCode' => 'setCouponCode',
+        'status' => 'setStatus'
     ];
 
     /**
@@ -227,7 +232,8 @@ class RenewalCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties 
         'gateway' => 'getGateway',
         'cryptoCurrency' => 'getCryptoCurrency',
         'paymentCurrency' => 'getPaymentCurrency',
-        'couponCode' => 'getCouponCode'
+        'couponCode' => 'getCouponCode',
+        'status' => 'getStatus'
     ];
 
     /**
@@ -295,6 +301,7 @@ class RenewalCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties 
         $this->setIfExists('cryptoCurrency', $data ?? [], null);
         $this->setIfExists('paymentCurrency', $data ?? [], null);
         $this->setIfExists('couponCode', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
     }
 
     /**
@@ -637,6 +644,33 @@ class RenewalCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties 
         }
 
         $this->container['couponCode'] = $couponCode;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return \ProxyRequest\Dto\InvoiceCreateRequestStatusEnum|null
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param \ProxyRequest\Dto\InvoiceCreateRequestStatusEnum|null $status For payment only. Paid requires the Manual gateway and administrator authorization. * `pending` - pending * `paid` - paid
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        if (is_null($status)) {
+            throw new \InvalidArgumentException('non-nullable status cannot be null');
+        }
+        $this->container['status'] = $status;
 
         return $this;
     }

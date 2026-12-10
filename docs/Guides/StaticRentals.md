@@ -62,6 +62,35 @@ For hosted checkout, use the payment link from the invoice or `getPaymentLink()`
 
 If a response is lost, repeat the same request and key. SDK retries within a call preserve the key. `ApiException::getIdempotencyKey()` returns the transmitted key when available. A legacy `idempotency_key` in a rental request body is accepted. If supplying both the body and header keys, use exactly the same value. When the server returns `price_changed`, quote again and confirm the new total before committing a new attempt.
 
+## Choose how to generate ISP cart passwords
+
+Use `independentCredentials` when reserving an ISP cart to keep each IP independently rotatable. Pass the selected `passwordMode` at checkout. `PasswordModeEnum::UNIQUE` is the default. `PasswordModeEnum::SHARED` gives every IP in the cart the same initial password, and each IP can still have its own password rotated afterward.
+
+```php
+use ProxyRequest\Dto\IspCartPurchaseRequest;
+use ProxyRequest\Dto\PasswordModeEnum;
+use ProxyRequest\Dto\StaticCheckoutRequest;
+
+$reservation = $orders->reserveIspCart(new IspCartPurchaseRequest([
+    'groups' => $groups, // IspCartGroupRequest entries, one per rental term.
+    'independentCredentials' => true,
+    'idempotencyKey' => $reservationKey,
+]));
+$orderId = $reservation->getOrderId();
+$checkoutQuote = $orders->quoteCheckout($orderId, new StaticCheckoutRequest(['gateway' => 'wallet']));
+$invoice = $orders->checkout(
+    $orderId,
+    new StaticCheckoutRequest([
+        'gateway' => 'wallet',
+        'expectedTotal' => $checkoutQuote->getTotal(),
+        'passwordMode' => PasswordModeEnum::SHARED,
+    ]),
+    idempotencyKey: $checkoutKey,
+);
+```
+
+Use `getOrders()` on the reservation to retrieve the order IDs, terms and lines for each group. For payments collected by your own system, an authorized administrator may use `gateway: manual` in the quote and send `gateway: manual`, `status: paid`, the quoted `expectedTotal` and an idempotency key at checkout. Renewal supports the same gateway and payment status on `RenewalCheckoutRequest`.
+
 ## Renew selected endpoints
 
 Read the available term IDs and the renewable endpoints from `getRental()`. The quotation and charge should use the same endpoint IDs, term and payment settings.
@@ -86,13 +115,18 @@ $renewal = $orders->renew(
 
 Set `'allEndpoints' => true` in the request model to quote and renew the whole eligible rental. Calendar renewal settings use `getCalendarRenewal()` and `setCalendarRenewal()`. For a manual replacement, use `requestReplacement()`, poll `listReplacements()`, and refresh the resulting connection parameters.
 
+For an ISP rental, `getExtendedUntil()` on a renewal quote gives the earliest projected expiry. `getExtendedUntilLatest()` gives the latest expiry when the selected endpoints have different projected dates. Older servers can omit these fields.
 
 ## Rotate credentials
 
 Check the endpoint's `rotate_password` capability. Select any endpoint in the credential group to rotate that group's password.
 
 ```php
-$result = $client->orders()->resetProxyPasswordWithResponse($orderId, endpointId: $endpointId);
+$result = $client->orders()->resetProxyPasswordWithResponse(
+    $orderId,
+    endpointId: $endpointId,
+    idempotencyKey: $_ENV['STATIC_ROTATION_KEY'],
+);
 if (202 === $result->statusCode) {
     $endpoint = $client->staticProxies()->getEndpoint($endpointId);
     $status = $endpoint->getPasswordRotationStatus();

@@ -4,21 +4,21 @@
         "id": "php",
         "label": "PHP",
         "language": "PHP",
-        "version": "4.5.0",
+        "version": "4.6.0",
         "package": "proxyrequest/php-sdk",
         "runtime": "64-bit PHP 8.5 or later",
         "install": "composer require proxyrequest/php-sdk",
         "openapi": {
-            "commit": "daed0bbac15a3b0e9f7aba63b0833bf3aae1da87",
+            "commit": "9e507e9367556dd5e88b8d55c19564265fef50fb",
             "excludedOperations": [
                 "sessions_destroy",
                 "sessions_list"
             ],
             "repository": "papaproxy/api",
-            "sha256": "08a7f2daf0bf68a3f2df6c1b6733aab49c5c129440311eadad6b31ba66619096",
+            "sha256": "66ffbfb8fccac26401708135c2cc17bc34d166546b9bea00b81e191ced6baa2d",
             "source": "openapi.yml",
             "operations": 126,
-            "schemas": 240
+            "schemas": 243
         }
     },
     "setup": [
@@ -10254,7 +10254,7 @@
                     "operationId": "orders_checkout_create",
                     "name": "checkout",
                     "summary": "Check out a rental reservation",
-                    "description": "Create one shared billing invoice for this reservation using the selected gateway, coupon and billing details. A repeated request returns the existing invoice.",
+                    "description": "Create one shared billing invoice for this reservation. An administrator can record payment collected externally with gateway=manual, status=paid, the quoted expected_total and an idempotency key.",
                     "httpMethod": "POST",
                     "path": "/orders/{id}/checkout",
                     "signatures": [
@@ -10577,37 +10577,48 @@
                     "signatures": [
                         {
                             "label": "Sync",
-                            "signature": "$client->orders()->resetProxyPassword($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)"
+                            "signature": "$client->orders()->resetProxyPassword($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)"
                         }
                     ],
                     "variants": [
                         {
                             "name": "resetProxyPasswordWithResponse",
-                            "signature": "$client->orders()->resetProxyPasswordWithResponse($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null): \\ProxyRequest\\ApiResponse",
+                            "signature": "$client->orders()->resetProxyPasswordWithResponse($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null): \\ProxyRequest\\ApiResponse",
                             "description": "Returns an ApiResponse with decoded data and HTTP metadata."
                         },
                         {
                             "name": "resetProxyPasswordWithHttpInfo",
-                            "signature": "$client->orders()->resetProxyPasswordWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)",
+                            "signature": "$client->orders()->resetProxyPasswordWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)",
                             "description": "Returns the OpenAPI Generator response tuple."
                         },
                         {
                             "name": "resetProxyPasswordAsync",
-                            "signature": "$client->orders()->resetProxyPasswordAsync($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)",
+                            "signature": "$client->orders()->resetProxyPasswordAsync($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)",
                             "description": "Returns a Guzzle promise for the decoded result."
                         },
                         {
                             "name": "resetProxyPasswordAsyncWithHttpInfo",
-                            "signature": "$client->orders()->resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)",
+                            "signature": "$client->orders()->resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)",
                             "description": "Returns a Guzzle promise for the response tuple."
                         },
                         {
                             "name": "resetProxyPasswordRequest",
-                            "signature": "$client->orders()->resetProxyPasswordRequest($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null)",
+                            "signature": "$client->orders()->resetProxyPasswordRequest($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)",
                             "description": "Builds the PSR-7 request without sending it."
                         }
                     ],
                     "parameters": [
+                        {
+                            "name": "idempotencyKey",
+                            "wireName": "Idempotency-Key",
+                            "in": "header",
+                            "required": false,
+                            "type": "string",
+                            "default": null,
+                            "description": "Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.",
+                            "example": "{Idempotency-Key}",
+                            "modelRefs": []
+                        },
                         {
                             "name": "endpointId",
                             "wireName": "endpoint_id",
@@ -10719,7 +10730,7 @@
                     "operationId": "orders_renew_create",
                     "name": "renew",
                     "summary": "Renew an order",
-                    "description": "Create an invoice on this order for selected IPs or all eligible IPs. The idempotency key prevents repeated charges.",
+                    "description": "Create an invoice for the selected or all eligible IPs. An administrator can record external payment with invoice.gateway=manual, invoice.status=paid, the quoted expected_total and an idempotency key.",
                     "httpMethod": "POST",
                     "path": "/orders/{id}/renew",
                     "signatures": [
@@ -10891,7 +10902,7 @@
                     "operationId": "orders_renew_quote_create",
                     "name": "quoteRenewal",
                     "summary": "Quote order renewal",
-                    "description": "Preview the complete price for a renewal, including billing adjustments, without creating an invoice.",
+                    "description": "Preview the complete price and projected ISP expiry for a renewal without creating an invoice.",
                     "httpMethod": "POST",
                     "path": "/orders/{id}/renew/quote",
                     "signatures": [
@@ -11864,7 +11875,7 @@
                     "operationId": "orders_isp_cart_purchase_create",
                     "name": "reserveIspCart",
                     "summary": "Reserve an ISP cart",
-                    "description": "Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the complete cart.",
+                    "description": "Reserve every rental term in one transaction. Use the top-level order ID to check out or cancel the complete cart. The orders list contains the anchor and its members with the locations and unit prices recorded at reservation.",
                     "httpMethod": "POST",
                     "path": "/orders/isp-cart/purchase",
                     "signatures": [
@@ -16920,7 +16931,7 @@
                     "operationId": "static_purchases_checkout_create",
                     "name": "checkout",
                     "summary": "Check out a rental reservation",
-                    "description": "Create one shared billing invoice for this reservation using the selected gateway, coupon and billing details. A repeated request returns the existing invoice.",
+                    "description": "Create one shared billing invoice for this reservation. An administrator can record payment collected externally with gateway=manual, status=paid, the quoted expected_total and an idempotency key.",
                     "httpMethod": "POST",
                     "path": "/static/purchases/{id}/checkout",
                     "signatures": [
@@ -25015,6 +25026,16 @@
             "description": "",
             "fields": [
                 {
+                    "name": "independentCredentials",
+                    "wireName": "independentCredentials",
+                    "type": "bool",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
                     "name": "groups",
                     "wireName": "groups",
                     "type": "[IspCartGroupRequest[]](IspCartGroupRequest.md)",
@@ -25044,6 +25065,16 @@
             "description": "",
             "fields": [
                 {
+                    "name": "independentCredentials",
+                    "wireName": "independentCredentials",
+                    "type": "bool",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
                     "name": "orderId",
                     "wireName": "orderId",
                     "type": "string",
@@ -25062,6 +25093,116 @@
                     "description": "|",
                     "enum": null,
                     "modelRefs": []
+                },
+                {
+                    "name": "orders",
+                    "wireName": "orders",
+                    "type": "[IspCartReservedOrder[]](IspCartReservedOrder.md)",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": [
+                        "IspCartReservedOrder"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "IspCartReservedLine",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "quantity",
+                    "wireName": "quantity",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "location",
+                    "wireName": "location",
+                    "type": "LocationSelection",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": [
+                        "LocationSelection"
+                    ]
+                },
+                {
+                    "name": "operator",
+                    "wireName": "operator",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "unitPriceCents",
+                    "wireName": "unitPriceCents",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                }
+            ]
+        },
+        {
+            "name": "IspCartReservedOrder",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "orderId",
+                    "wireName": "orderId",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "termId",
+                    "wireName": "termId",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "quantity",
+                    "wireName": "quantity",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "items",
+                    "wireName": "items",
+                    "type": "[IspCartReservedLine[]](IspCartReservedLine.md)",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": [
+                        "IspCartReservedLine"
+                    ]
                 }
             ]
         },
@@ -28541,6 +28682,12 @@
             ]
         },
         {
+            "name": "PasswordModeEnum",
+            "kind": "enum",
+            "description": "* `unique` - unique * `shared` - shared",
+            "fields": []
+        },
+        {
             "name": "PasswordRecoveryResponse",
             "kind": "class",
             "description": "",
@@ -30690,6 +30837,18 @@
                     "description": "| [optional]",
                     "enum": null,
                     "modelRefs": []
+                },
+                {
+                    "name": "status",
+                    "wireName": "status",
+                    "type": "InvoiceCreateRequestStatusEnum",
+                    "required": false,
+                    "default": null,
+                    "description": "For payment only. Paid requires the Manual gateway and administrator authorization. * `pending` - pending * `paid` - paid",
+                    "enum": null,
+                    "modelRefs": [
+                        "InvoiceCreateRequestStatusEnum"
+                    ]
                 }
             ]
         },
@@ -30735,6 +30894,26 @@
                     "required": true,
                     "default": null,
                     "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "extendedUntil",
+                    "wireName": "extendedUntil",
+                    "type": "DateTime",
+                    "required": false,
+                    "default": null,
+                    "description": "Earliest projected ISP rental expiry after renewal.",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "extendedUntilLatest",
+                    "wireName": "extendedUntilLatest",
+                    "type": "DateTime",
+                    "required": false,
+                    "default": null,
+                    "description": "Latest projected ISP rental expiry, if it differs from the earliest.",
                     "enum": null,
                     "modelRefs": []
                 }
@@ -31084,6 +31263,16 @@
                     "modelRefs": [
                         "RentalDetailInvoice"
                     ]
+                },
+                {
+                    "name": "independentCredentials",
+                    "wireName": "independentCredentials",
+                    "type": "bool",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
                 },
                 {
                     "name": "credentialMode",
@@ -33033,6 +33222,18 @@
                     "modelRefs": []
                 },
                 {
+                    "name": "status",
+                    "wireName": "status",
+                    "type": "InvoiceCreateRequestStatusEnum",
+                    "required": false,
+                    "default": null,
+                    "description": "For payment only. Paid requires the Manual gateway and administrator authorization. * `pending` - pending * `paid` - paid",
+                    "enum": null,
+                    "modelRefs": [
+                        "InvoiceCreateRequestStatusEnum"
+                    ]
+                },
+                {
                     "name": "expectedTotal",
                     "wireName": "expectedTotal",
                     "type": "int",
@@ -33051,6 +33252,18 @@
                     "description": "| [optional]",
                     "enum": null,
                     "modelRefs": []
+                },
+                {
+                    "name": "passwordMode",
+                    "wireName": "passwordMode",
+                    "type": "PasswordModeEnum",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": [
+                        "PasswordModeEnum"
+                    ]
                 }
             ]
         },
@@ -33116,6 +33329,16 @@
                     "required": true,
                     "default": null,
                     "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "countryCode",
+                    "wireName": "countryCode",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
                     "enum": null,
                     "modelRefs": []
                 },

@@ -66,8 +66,10 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'cryptoCurrency' => '\ProxyRequest\Dto\CryptoCurrencyEnum',
         'paymentCurrency' => 'string',
         'couponCode' => 'string',
+        'status' => '\ProxyRequest\Dto\InvoiceCreateRequestStatusEnum',
         'expectedTotal' => 'int',
-        'idempotencyKey' => 'string'
+        'idempotencyKey' => 'string',
+        'passwordMode' => '\ProxyRequest\Dto\PasswordModeEnum'
     ];
 
     /**
@@ -86,8 +88,10 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'cryptoCurrency' => null,
         'paymentCurrency' => null,
         'couponCode' => null,
+        'status' => null,
         'expectedTotal' => null,
-        'idempotencyKey' => null
+        'idempotencyKey' => null,
+        'passwordMode' => null
     ];
 
     /**
@@ -104,8 +108,10 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'cryptoCurrency' => false,
         'paymentCurrency' => false,
         'couponCode' => false,
+        'status' => false,
         'expectedTotal' => false,
-        'idempotencyKey' => false
+        'idempotencyKey' => false,
+        'passwordMode' => false
     ];
 
     /**
@@ -202,8 +208,10 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'cryptoCurrency' => 'crypto_currency',
         'paymentCurrency' => 'payment_currency',
         'couponCode' => 'coupon_code',
+        'status' => 'status',
         'expectedTotal' => 'expected_total',
-        'idempotencyKey' => 'idempotency_key'
+        'idempotencyKey' => 'idempotency_key',
+        'passwordMode' => 'password_mode'
     ];
 
     /**
@@ -220,8 +228,10 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'cryptoCurrency' => 'setCryptoCurrency',
         'paymentCurrency' => 'setPaymentCurrency',
         'couponCode' => 'setCouponCode',
+        'status' => 'setStatus',
         'expectedTotal' => 'setExpectedTotal',
-        'idempotencyKey' => 'setIdempotencyKey'
+        'idempotencyKey' => 'setIdempotencyKey',
+        'passwordMode' => 'setPasswordMode'
     ];
 
     /**
@@ -238,8 +248,10 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'cryptoCurrency' => 'getCryptoCurrency',
         'paymentCurrency' => 'getPaymentCurrency',
         'couponCode' => 'getCouponCode',
+        'status' => 'getStatus',
         'expectedTotal' => 'getExpectedTotal',
-        'idempotencyKey' => 'getIdempotencyKey'
+        'idempotencyKey' => 'getIdempotencyKey',
+        'passwordMode' => 'getPasswordMode'
     ];
 
     /**
@@ -307,8 +319,10 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         $this->setIfExists('cryptoCurrency', $data ?? [], null);
         $this->setIfExists('paymentCurrency', $data ?? [], null);
         $this->setIfExists('couponCode', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('expectedTotal', $data ?? [], null);
         $this->setIfExists('idempotencyKey', $data ?? [], null);
+        $this->setIfExists('passwordMode', $data ?? [], null);
     }
 
     /**
@@ -668,6 +682,33 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
     }
 
     /**
+     * Gets status
+     *
+     * @return \ProxyRequest\Dto\InvoiceCreateRequestStatusEnum|null
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param \ProxyRequest\Dto\InvoiceCreateRequestStatusEnum|null $status For payment only. Paid requires the Manual gateway and administrator authorization. * `pending` - pending * `paid` - paid
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        if (is_null($status)) {
+            throw new \InvalidArgumentException('non-nullable status cannot be null');
+        }
+        $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
      * Gets expectedTotal
      *
      * @return int|null
@@ -729,6 +770,33 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         }
 
         $this->container['idempotencyKey'] = $idempotencyKey;
+
+        return $this;
+    }
+
+    /**
+     * Gets passwordMode
+     *
+     * @return \ProxyRequest\Dto\PasswordModeEnum|null
+     */
+    public function getPasswordMode()
+    {
+        return $this->container['passwordMode'];
+    }
+
+    /**
+     * Sets passwordMode
+     *
+     * @param \ProxyRequest\Dto\PasswordModeEnum|null $passwordMode passwordMode
+     *
+     * @return self
+     */
+    public function setPasswordMode($passwordMode)
+    {
+        if (is_null($passwordMode)) {
+            throw new \InvalidArgumentException('non-nullable passwordMode cannot be null');
+        }
+        $this->container['passwordMode'] = $passwordMode;
 
         return $this;
     }

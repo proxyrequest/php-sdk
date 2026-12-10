@@ -30,7 +30,7 @@ checkout($id, $staticCheckoutRequest, $idempotencyKey, $acceptLanguage, $xImpers
 
 Check out a rental reservation
 
-Create one shared billing invoice for this reservation using the selected gateway, coupon and billing details. A repeated request returns the existing invoice.
+Create one shared billing invoice for this reservation. An administrator can record payment collected externally with gateway=manual, status=paid, the quoted expected_total and an idempotency key.
 
 ### Example
 
@@ -55,7 +55,7 @@ $apiInstance = new ProxyRequest\Api\StaticProxiesResource(
     $config
 );
 $id = 'id_example'; // string
-$staticCheckoutRequest = {"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","expected_total":1,"idempotency_key":"idempotency key"}; // \ProxyRequest\Dto\StaticCheckoutRequest
+$staticCheckoutRequest = {"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","status":"pending","expected_total":1,"idempotency_key":"idempotency key","password_mode":"unique"}; // \ProxyRequest\Dto\StaticCheckoutRequest
 $idempotencyKey = 'idempotencyKey_example'; // string | Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.

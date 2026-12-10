@@ -113,11 +113,13 @@ foreach (glob($root . '/src/Resource/*Resource.php') ?: [] as $path) {
     }
     if ('OrdersResource.php' === basename($path)) {
         $source = appendOptionalArguments($source, 'endpointId', 'resetProxyPassword');
+        $source = appendOptionalArguments($source, 'idempotencyKey', 'resetProxyPassword');
         $docsPath = $root . '/docs/Api/OrdersResource.md';
         $docs = appendOptionalArguments((string) file_get_contents($docsPath), 'endpointId', 'resetProxyPassword');
+        $docs = appendOptionalArguments($docs, 'idempotencyKey', 'resetProxyPassword');
         $docs = str_replace(
-            'resetProxyPassword($id, $acceptLanguage, $xImpersonateUser, $endpointId)',
-            'resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId)',
+            'resetProxyPassword($id, $acceptLanguage, $xImpersonateUser, $endpointId, $idempotencyKey)',
+            'resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey)',
             $docs,
         );
         file_put_contents($docsPath, $docs);
