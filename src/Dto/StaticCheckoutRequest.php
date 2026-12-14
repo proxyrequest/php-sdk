@@ -69,7 +69,8 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'status' => '\ProxyRequest\Dto\InvoiceCreateRequestStatusEnum',
         'expectedTotal' => 'int',
         'idempotencyKey' => 'string',
-        'passwordMode' => '\ProxyRequest\Dto\PasswordModeEnum'
+        'passwordMode' => '\ProxyRequest\Dto\PasswordModeEnum',
+        'credentials' => '\ProxyRequest\Dto\IspCredentialRequest[]'
     ];
 
     /**
@@ -91,7 +92,8 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'status' => null,
         'expectedTotal' => null,
         'idempotencyKey' => null,
-        'passwordMode' => null
+        'passwordMode' => null,
+        'credentials' => null
     ];
 
     /**
@@ -111,7 +113,8 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'status' => false,
         'expectedTotal' => false,
         'idempotencyKey' => false,
-        'passwordMode' => false
+        'passwordMode' => false,
+        'credentials' => false
     ];
 
     /**
@@ -211,7 +214,8 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'status' => 'status',
         'expectedTotal' => 'expected_total',
         'idempotencyKey' => 'idempotency_key',
-        'passwordMode' => 'password_mode'
+        'passwordMode' => 'password_mode',
+        'credentials' => 'credentials'
     ];
 
     /**
@@ -231,7 +235,8 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'status' => 'setStatus',
         'expectedTotal' => 'setExpectedTotal',
         'idempotencyKey' => 'setIdempotencyKey',
-        'passwordMode' => 'setPasswordMode'
+        'passwordMode' => 'setPasswordMode',
+        'credentials' => 'setCredentials'
     ];
 
     /**
@@ -251,7 +256,8 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         'status' => 'getStatus',
         'expectedTotal' => 'getExpectedTotal',
         'idempotencyKey' => 'getIdempotencyKey',
-        'passwordMode' => 'getPasswordMode'
+        'passwordMode' => 'getPasswordMode',
+        'credentials' => 'getCredentials'
     ];
 
     /**
@@ -323,6 +329,7 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
         $this->setIfExists('expectedTotal', $data ?? [], null);
         $this->setIfExists('idempotencyKey', $data ?? [], null);
         $this->setIfExists('passwordMode', $data ?? [], null);
+        $this->setIfExists('credentials', $data ?? [], null);
     }
 
     /**
@@ -797,6 +804,33 @@ class StaticCheckoutRequest extends \ProxyRequest\Support\AdditionalProperties i
             throw new \InvalidArgumentException('non-nullable passwordMode cannot be null');
         }
         $this->container['passwordMode'] = $passwordMode;
+
+        return $this;
+    }
+
+    /**
+     * Gets credentials
+     *
+     * @return \ProxyRequest\Dto\IspCredentialRequest[]|null
+     */
+    public function getCredentials()
+    {
+        return $this->container['credentials'];
+    }
+
+    /**
+     * Sets credentials
+     *
+     * @param \ProxyRequest\Dto\IspCredentialRequest[]|null $credentials Administrator API key only, for paid manual ISP checkout with independent credentials. Supply one unique username per IP in reservation orders/line order. Passwords must match password_mode. Both fields are 24 lowercase hex characters.
+     *
+     * @return self
+     */
+    public function setCredentials($credentials)
+    {
+        if (is_null($credentials)) {
+            throw new \InvalidArgumentException('non-nullable credentials cannot be null');
+        }
+        $this->container['credentials'] = $credentials;
 
         return $this;
     }

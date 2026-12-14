@@ -132,7 +132,7 @@ $apiInstance = new ProxyRequest\Api\OrdersResource(
     $config
 );
 $id = 'id_example'; // string
-$staticCheckoutRequest = {"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","status":"pending","expected_total":1,"idempotency_key":"idempotency key","password_mode":"unique"}; // \ProxyRequest\Dto\StaticCheckoutRequest
+$staticCheckoutRequest = new \ProxyRequest\Dto\StaticCheckoutRequest(['gateway' => 'wallet']);
 $idempotencyKey = 'idempotencyKey_example'; // string | Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
@@ -868,7 +868,7 @@ $apiInstance = new ProxyRequest\Api\OrdersResource(
     $config
 );
 $id = 'id_example'; // string
-$staticCheckoutRequest = {"country_code":"us","company_vat_number":"company vat number","company_name":"company name","company_registration_number":"company registration number","gateway":"revolut","crypto_currency":"btc","payment_currency":"payment currency","coupon_code":"coupon code","status":"pending","expected_total":1,"idempotency_key":"idempotency key","password_mode":"unique"}; // \ProxyRequest\Dto\StaticCheckoutRequest
+$staticCheckoutRequest = new \ProxyRequest\Dto\StaticCheckoutQuoteRequest(['gateway' => 'wallet']);
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
 
@@ -885,7 +885,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**|  | |
-| **staticCheckoutRequest** | [**\ProxyRequest\Dto\StaticCheckoutRequest**](../Model/StaticCheckoutRequest.md)|  | |
+| **staticCheckoutRequest** | [**\ProxyRequest\Dto\StaticCheckoutQuoteRequest**](../Model/StaticCheckoutQuoteRequest.md)|  | |
 | **acceptLanguage** | **string**| Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. | [optional] [default to &#39;en&#39;] |
 | **xImpersonateUser** | **string**| Act as this reseller for this request only. Requires a superuser Static API key. | [optional] |
 
@@ -1406,12 +1406,12 @@ try {
 ## `resetProxyPassword()`
 
 ```php
-resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey): \ProxyRequest\Dto\ProxyPasswordResetResponse
+resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey, staticPasswordResetRequest: $staticPasswordResetRequest): \ProxyRequest\Dto\ProxyPasswordResetResponse
 ```
 
 Rotate the password for a static rental order
 
-Rotate all supported credentials in the order, or select the shared credential group of one endpoint. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new credentials after success.
+Rotate all supported credentials in the order, or select the shared credential group of one endpoint. An active superuser API key may supply a generated 24-character lowercase hexadecimal password for one eligible, independently provisioned ProxyVenture endpoint with an Idempotency-Key header. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new credentials after success.
 
 ### Example
 
@@ -1440,9 +1440,10 @@ $idempotencyKey = 'idempotencyKey_example'; // string | Stable key for one logic
 $endpointId = 'endpointId_example'; // string | Select one credential group.
 $acceptLanguage = de; // string | Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.
 $xImpersonateUser = 'xImpersonateUser_example'; // string | Act as this reseller for this request only. Requires a superuser Static API key.
+$staticPasswordResetRequest = null; // \ProxyRequest\Dto\StaticPasswordResetRequest
 
 try {
-    $result = $apiInstance->resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey);
+    $result = $apiInstance->resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey, staticPasswordResetRequest: $staticPasswordResetRequest);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersResource->resetProxyPassword: ', $e->getMessage(), PHP_EOL;
@@ -1458,6 +1459,7 @@ try {
 | **endpointId** | **string**| Select one credential group. | [optional] |
 | **acceptLanguage** | **string**| Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. | [optional] [default to &#39;en&#39;] |
 | **xImpersonateUser** | **string**| Act as this reseller for this request only. Requires a superuser Static API key. | [optional] |
+| **staticPasswordResetRequest** | [**\ProxyRequest\Dto\StaticPasswordResetRequest**](../Model/StaticPasswordResetRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -1469,7 +1471,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`, `application/x-www-form-urlencoded`, `multipart/form-data`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

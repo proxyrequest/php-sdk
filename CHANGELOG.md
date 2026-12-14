@@ -6,6 +6,12 @@ the package uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 
+## [4.7.0] - 2026-12-14
+
+- Expose the optional ISP credential capability on checkout quotes. Administrators can supply a username and password for each IP when recording a paid manual checkout.
+- Allow administrators to set a password for one ISP endpoint with `resetProxyPassword()`. Existing positional reset arguments and the named checkout quote argument keep their original meaning.
+
+
 ## [4.6.0] - 2026-12-10
 
 - Support independently managed ISP credentials with either unique initial passwords or one shared initial password. The reservation returns the child orders and their lines.
