@@ -35,7 +35,7 @@ use UnexpectedValueException;
 
 final class Client
 {
-    public const VERSION = '4.6.0';
+    public const VERSION = '4.7.0';
     public const USER_AGENT = 'proxyrequest-php/' . self::VERSION;
 
     /** @var array<class-string, object> */

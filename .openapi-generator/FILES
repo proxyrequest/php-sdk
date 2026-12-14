@@ -99,6 +99,7 @@ docs/Model/IspCartPurchaseRequest.md
 docs/Model/IspCartReservation.md
 docs/Model/IspCartReservedLine.md
 docs/Model/IspCartReservedOrder.md
+docs/Model/IspCredentialRequest.md
 docs/Model/KindEnum.md
 docs/Model/KycProviderEnum.md
 docs/Model/LanguageEnum.md
@@ -237,11 +238,13 @@ docs/Model/SocialAccountState.md
 docs/Model/SocialAccountStateProviderEnum.md
 docs/Model/StaticASN.md
 docs/Model/StaticCancellationStatusEnum.md
+docs/Model/StaticCheckoutQuoteRequest.md
 docs/Model/StaticCheckoutRequest.md
 docs/Model/StaticConnection.md
 docs/Model/StaticConnectionStateEnum.md
 docs/Model/StaticEventsEnum.md
 docs/Model/StaticMutationError.md
+docs/Model/StaticPasswordResetRequest.md
 docs/Model/StaticPurchasePage.md
 docs/Model/StaticRentalInvoiceStatusEnum.md
 docs/Model/StaticRentalStatusEnum.md
@@ -356,6 +359,7 @@ src/Dto/IspCartPurchaseRequest.php
 src/Dto/IspCartReservation.php
 src/Dto/IspCartReservedLine.php
 src/Dto/IspCartReservedOrder.php
+src/Dto/IspCredentialRequest.php
 src/Dto/KindEnum.php
 src/Dto/KycProviderEnum.php
 src/Dto/LanguageEnum.php
@@ -495,11 +499,13 @@ src/Dto/SocialAccountState.php
 src/Dto/SocialAccountStateProviderEnum.php
 src/Dto/StaticASN.php
 src/Dto/StaticCancellationStatusEnum.php
+src/Dto/StaticCheckoutQuoteRequest.php
 src/Dto/StaticCheckoutRequest.php
 src/Dto/StaticConnection.php
 src/Dto/StaticConnectionStateEnum.php
 src/Dto/StaticEventsEnum.php
 src/Dto/StaticMutationError.php
+src/Dto/StaticPasswordResetRequest.php
 src/Dto/StaticPurchasePage.php
 src/Dto/StaticRentalInvoiceStatusEnum.php
 src/Dto/StaticRentalStatusEnum.php

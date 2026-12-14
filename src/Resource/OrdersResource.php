@@ -151,6 +151,8 @@ class OrdersResource
         ],
         'resetProxyPassword' => [
             'application/json',
+            'application/x-www-form-urlencoded',
+            'multipart/form-data',
         ],
         'setCalendarRenewal' => [
             'application/json',
@@ -2860,7 +2862,7 @@ class OrdersResource
      * Quote order checkout
      *
      * @param  string $id id (required)
-     * @param  \ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest staticCheckoutRequest (required)
+     * @param  \ProxyRequest\Dto\StaticCheckoutQuoteRequest|\ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest staticCheckoutRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['quoteCheckout'] to see the possible values for this operation
@@ -2891,7 +2893,7 @@ class OrdersResource
      * Quote order checkout
      *
      * @param  string $id (required)
-     * @param  \ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest (required)
+     * @param  \ProxyRequest\Dto\StaticCheckoutQuoteRequest|\ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['quoteCheckout'] to see the possible values for this operation
@@ -2914,7 +2916,7 @@ class OrdersResource
      * Quote order checkout
      *
      * @param  string $id (required)
-     * @param  \ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest (required)
+     * @param  \ProxyRequest\Dto\StaticCheckoutQuoteRequest|\ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['quoteCheckout'] to see the possible values for this operation
@@ -2938,7 +2940,7 @@ class OrdersResource
      * Quote order checkout
      *
      * @param  string $id (required)
-     * @param  \ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest (required)
+     * @param  \ProxyRequest\Dto\StaticCheckoutQuoteRequest|\ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['quoteCheckout'] to see the possible values for this operation
@@ -2958,7 +2960,7 @@ class OrdersResource
      * Create request for operation 'quoteCheckout'
      *
      * @param  string $id (required)
-     * @param  \ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest (required)
+     * @param  \ProxyRequest\Dto\StaticCheckoutQuoteRequest|\ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest (required)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['quoteCheckout'] to see the possible values for this operation
@@ -4664,15 +4666,16 @@ class OrdersResource
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\StaticPasswordResetRequest|null $staticPasswordResetRequest staticPasswordResetRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetProxyPassword'] to see the possible values for this operation
      *
      * @throws \ProxyRequest\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ProxyRequest\Dto\ProxyPasswordResetResponse|\ProxyRequest\Dto\ProxyPasswordResetResponse|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response
      */
-    public function resetProxyPassword($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
+    public function resetProxyPassword($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)
     {
-        list($response) = $this->resetProxyPasswordWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey);
+        list($response) = $this->resetProxyPasswordWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey, $staticPasswordResetRequest);
         return $response;
     }
 
@@ -4681,9 +4684,9 @@ class OrdersResource
      *
      * @return \ProxyRequest\ApiResponse
      */
-    public function resetProxyPasswordWithResponse($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null): \ProxyRequest\ApiResponse
+    public function resetProxyPasswordWithResponse($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null): \ProxyRequest\ApiResponse
     {
-        return \ProxyRequest\ApiResponse::fromHttpInfo($this->resetProxyPasswordWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey));
+        return \ProxyRequest\ApiResponse::fromHttpInfo($this->resetProxyPasswordWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey, $staticPasswordResetRequest));
     }
 
     /**
@@ -4696,15 +4699,16 @@ class OrdersResource
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\StaticPasswordResetRequest|null $staticPasswordResetRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetProxyPassword'] to see the possible values for this operation
      *
      * @throws \ProxyRequest\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ProxyRequest\Dto\ProxyPasswordResetResponse|\ProxyRequest\Dto\ProxyPasswordResetResponse|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response|\ProxyRequest\Dto\AffiliatesList401Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function resetProxyPasswordWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
+    public function resetProxyPasswordWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)
     {
-        $request = $this->resetProxyPasswordRequest($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey);
+        $request = $this->resetProxyPasswordRequest($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey, $staticPasswordResetRequest);
         return \ProxyRequest\Support\ResponseHandler::send($this->client, $request, $this->createHttpClientOption(), array (
   200 => '\\ProxyRequest\\Dto\\ProxyPasswordResetResponse',
   202 => '\\ProxyRequest\\Dto\\ProxyPasswordResetResponse',
@@ -4721,14 +4725,15 @@ class OrdersResource
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\StaticPasswordResetRequest|null $staticPasswordResetRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetProxyPassword'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resetProxyPasswordAsync($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
+    public function resetProxyPasswordAsync($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)
     {
-        return $this->resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey)
+        return $this->resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey, $staticPasswordResetRequest)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4746,14 +4751,15 @@ class OrdersResource
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\StaticPasswordResetRequest|null $staticPasswordResetRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetProxyPassword'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
+    public function resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)
     {
-        $request = $this->resetProxyPasswordRequest($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey);
+        $request = $this->resetProxyPasswordRequest($id, $acceptLanguage, $contentType, $impersonateUserId, $endpointId, $idempotencyKey, $staticPasswordResetRequest);
         return \ProxyRequest\Support\ResponseHandler::sendAsync($this->client, $request, $this->createHttpClientOption(), array (
   200 => '\\ProxyRequest\\Dto\\ProxyPasswordResetResponse',
   202 => '\\ProxyRequest\\Dto\\ProxyPasswordResetResponse',
@@ -4768,12 +4774,13 @@ class OrdersResource
      * @param  string|null $endpointId Select one credential group. (optional)
      * @param  string|null $acceptLanguage Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English. (optional, default to 'en')
      * @param  string|null $impersonateUserId Act as this reseller for this request only. Requires a superuser Static API key. (optional)
+     * @param  \ProxyRequest\Dto\StaticPasswordResetRequest|null $staticPasswordResetRequest (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetProxyPassword'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function resetProxyPasswordRequest($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)
+    public function resetProxyPasswordRequest($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)
     {
 
         // verify the required parameter 'id' is set
@@ -4789,6 +4796,7 @@ class OrdersResource
         if ($idempotencyKey !== null && strlen($idempotencyKey) < 1) {
             throw new \InvalidArgumentException('invalid length for "$idempotencyKey" when calling OrdersResource.resetProxyPassword, must be bigger than or equal to 1.');
         }
+
 
 
 
@@ -4841,7 +4849,14 @@ class OrdersResource
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($staticPasswordResetRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \ProxyRequest\Support\Json::encode(ObjectSerializer::sanitizeForSerialization($staticPasswordResetRequest));
+            } else {
+                $httpBody = $staticPasswordResetRequest;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

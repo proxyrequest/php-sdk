@@ -112,14 +112,25 @@ foreach (glob($root . '/src/Resource/*Resource.php') ?: [] as $path) {
         file_put_contents($docsPath, $docs);
     }
     if ('OrdersResource.php' === basename($path)) {
+        // A separate quote DTO must not rename the existing PHP named argument.
+        $source = str_replace('staticCheckoutQuoteRequest', 'staticCheckoutRequest', $source);
+        $source = str_replace(
+            '\ProxyRequest\Dto\StaticCheckoutQuoteRequest $staticCheckoutRequest',
+            '\ProxyRequest\Dto\StaticCheckoutQuoteRequest|\ProxyRequest\Dto\StaticCheckoutRequest $staticCheckoutRequest',
+            $source,
+        );
         $source = appendOptionalArguments($source, 'endpointId', 'resetProxyPassword');
         $source = appendOptionalArguments($source, 'idempotencyKey', 'resetProxyPassword');
+        $source = appendOptionalArguments($source, 'staticPasswordResetRequest', 'resetProxyPassword');
         $docsPath = $root . '/docs/Api/OrdersResource.md';
         $docs = appendOptionalArguments((string) file_get_contents($docsPath), 'endpointId', 'resetProxyPassword');
         $docs = appendOptionalArguments($docs, 'idempotencyKey', 'resetProxyPassword');
+        $docs = appendOptionalArguments($docs, 'staticPasswordResetRequest', 'resetProxyPassword');
+        $docs = str_replace('staticCheckoutQuoteRequest', 'staticCheckoutRequest', $docs);
+        $docs = str_replace('$staticPasswordResetRequest = {};', '$staticPasswordResetRequest = null;', $docs);
         $docs = str_replace(
-            'resetProxyPassword($id, $acceptLanguage, $xImpersonateUser, $endpointId, $idempotencyKey)',
-            'resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey)',
+            'resetProxyPassword($id, $acceptLanguage, $xImpersonateUser, $endpointId, $idempotencyKey, $staticPasswordResetRequest)',
+            'resetProxyPassword($id, $acceptLanguage, impersonateUserId: $xImpersonateUser, endpointId: $endpointId, idempotencyKey: $idempotencyKey, staticPasswordResetRequest: $staticPasswordResetRequest)',
             $docs,
         );
         file_put_contents($docsPath, $docs);
@@ -230,6 +241,17 @@ $source = str_replace('            return $instance;', <<<'PHP'
                 return $instance;
     PHP, $source);
 file_put_contents($path, $source);
+
+// The template emits JSON literals in PHP examples for the checkout DTOs.
+foreach (['OrdersResource', 'StaticProxiesResource'] as $resource) {
+    $path = $root . '/docs/Api/' . $resource . '.md';
+    $docs = preg_replace_callback(
+        '~^\$staticCheckoutRequest = \{.*\}; // (\\\\ProxyRequest\\\\Dto\\\\StaticCheckout(?:Quote)?Request)$~m',
+        static fn(array $match): string => '$staticCheckoutRequest = new ' . $match[1] . "(['gateway' => 'wallet']);",
+        (string) file_get_contents($path),
+    );
+    file_put_contents($path, $docs);
+}
 
 $analyticsDocs = $root . '/docs/Api/AnalyticsResource.md';
 $source = (string) file_get_contents($analyticsDocs);

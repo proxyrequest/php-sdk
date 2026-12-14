@@ -18,6 +18,7 @@ use ProxyRequest\Dto\CartLineRequest;
 use ProxyRequest\Dto\IspCartGroupRequest;
 use ProxyRequest\Dto\IspCartPurchaseRequest;
 use ProxyRequest\Dto\IspCartReservation;
+use ProxyRequest\Dto\IspCredentialRequest;
 use ProxyRequest\Dto\LocationSelectionRequest;
 use ProxyRequest\Dto\PasswordModeEnum;
 use ProxyRequest\Dto\PurchaseMutationRequest;
@@ -25,7 +26,9 @@ use ProxyRequest\Dto\RenewalCheckoutRequest;
 use ProxyRequest\Dto\RenewalRequestRequest;
 use ProxyRequest\Dto\RenewalSelectionRequest;
 use ProxyRequest\Dto\ResetPasswordRequest;
+use ProxyRequest\Dto\StaticCheckoutQuoteRequest;
 use ProxyRequest\Dto\StaticCheckoutRequest;
+use ProxyRequest\Dto\StaticPasswordResetRequest;
 
 final class StaticRentalsTest extends TestCase
 {
@@ -196,6 +199,75 @@ final class StaticRentalsTest extends TestCase
         $cart = new IspCartPurchaseRequest(['groups' => [], 'idempotencyKey' => 'cart-key']);
         $request = $orders->reserveIspCartRequest($cart);
         self::assertArrayNotHasKey('independent_credentials', json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR));
+    }
+
+    public function testExplicitCredentialsAreAdvertisedOnTheQuoteAndSentInCheckoutOrder(): void
+    {
+        $mock = new MockHandler([
+            new Response(200, [], '{"total":300,"currency":"USD","groups":[],"supports_explicit_credentials":true}'),
+            new Response(200, [], '{"total":300,"currency":"USD","groups":[]}'),
+        ]);
+        $orders = self::client(HandlerStack::create($mock))->orders();
+        $quote = $orders->quoteCheckout(
+            id: 'order-1',
+            staticCheckoutRequest: new StaticCheckoutQuoteRequest(['gateway' => 'manual']),
+        );
+        self::assertTrue($quote->getSupportsExplicitCredentials());
+        self::assertSame(['gateway' => 'manual'], json_decode((string) $mock->getLastRequest()->getBody(), true, flags: JSON_THROW_ON_ERROR));
+
+        $legacy = $orders->quoteCheckoutAsync(
+            id: 'order-1',
+            staticCheckoutRequest: new StaticCheckoutRequest(['gateway' => 'wallet']),
+        )->wait();
+        self::assertNull($legacy->getSupportsExplicitCredentials());
+
+        foreach ([PasswordModeEnum::UNIQUE, PasswordModeEnum::SHARED] as $mode) {
+            $pairs = [
+                ['username' => str_repeat('a', 24), 'password' => str_repeat('1', 24)],
+                ['username' => str_repeat('b', 24), 'password' => str_repeat(PasswordModeEnum::SHARED === $mode ? '1' : '2', 24)],
+            ];
+            $checkout = new StaticCheckoutRequest([
+                'gateway' => 'manual',
+                'status' => 'paid',
+                'expectedTotal' => $quote->getTotal(),
+                'passwordMode' => $mode,
+                'credentials' => array_map(static fn(array $pair): IspCredentialRequest => new IspCredentialRequest($pair), $pairs),
+            ]);
+            $request = $orders->checkoutRequest('order-1', $checkout, idempotencyKey: 'payment-key', impersonateUserId: 'customer-1');
+            self::assertSame('payment-key', $request->getHeaderLine('Idempotency-Key'));
+            self::assertSame('customer-1', $request->getHeaderLine('X-Impersonate-User'));
+            self::assertSame([
+                'gateway' => 'manual', 'status' => 'paid', 'expected_total' => 300,
+                'password_mode' => $mode, 'credentials' => $pairs,
+            ], json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR));
+        }
+    }
+
+    public function testOptionalResetBodyPreservesPositionalArgumentsAndSupportsNamedCalls(): void
+    {
+        $mock = new MockHandler([
+            new Response(202, [], '{"success":true,"message":"Password rotation queued."}'),
+            new Response(202, [], '{"success":true,"message":"Password rotation queued."}'),
+        ]);
+        $orders = self::client(HandlerStack::create($mock))->orders();
+        $orders->resetProxyPassword('order-1', 'fr', 'application/json', 'customer-1', 'endpoint-1', 'key-1');
+        $old = $mock->getLastRequest();
+        self::assertSame('', (string) $old->getBody());
+        self::assertSame('endpoint_id=endpoint-1', $old->getUri()->getQuery());
+        self::assertSame('key-1', $old->getHeaderLine('Idempotency-Key'));
+        self::assertSame('customer-1', $old->getHeaderLine('X-Impersonate-User'));
+
+        $body = ['password' => str_repeat('f', 24)];
+        $orders->resetProxyPasswordAsync(
+            'order-1',
+            endpointId: 'endpoint-2',
+            idempotencyKey: 'key-2',
+            staticPasswordResetRequest: new StaticPasswordResetRequest($body),
+        )->wait();
+        $request = $mock->getLastRequest();
+        self::assertSame('endpoint_id=endpoint-2', $request->getUri()->getQuery());
+        self::assertSame('key-2', $request->getHeaderLine('Idempotency-Key'));
+        self::assertSame($body, json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR));
     }
 
     public function testRenewalExposesProjectedDatesAndSerializesExternalPayment(): void

@@ -91,6 +91,49 @@ $invoice = $orders->checkout(
 
 Use `getOrders()` on the reservation to retrieve the order IDs, terms and lines for each group. For payments collected by your own system, an authorized administrator may use `gateway: manual` in the quote and send `gateway: manual`, `status: paid`, the quoted `expectedTotal` and an idempotency key at checkout. Renewal supports the same gateway and payment status on `RenewalCheckoutRequest`.
 
+## Supply ISP credentials at manual checkout
+
+An administrator API key can assign credentials for a new independent ISP cart. Start with the unpaid reservation above. If your integration requires specific logins, verify the capability before collecting payment. Older deployments may omit the flag.
+
+```php
+use ProxyRequest\Dto\IspCredentialRequest;
+use ProxyRequest\Dto\PasswordModeEnum;
+use ProxyRequest\Dto\StaticCheckoutQuoteRequest;
+use ProxyRequest\Dto\StaticCheckoutRequest;
+
+$quote = $orders->quoteCheckout($orderId, new StaticCheckoutQuoteRequest(['gateway' => 'manual']));
+if (true !== $quote->getSupportsExplicitCredentials()) {
+    throw new RuntimeException('Explicit credentials are unavailable for this reservation.');
+}
+
+$pairs = [];
+foreach ($reservation->getOrders() as $order) {
+    foreach ($order->getItems() as $line) {
+        for ($i = 0; $i < $line->getQuantity(); ++$i) {
+            $pairs[] = new IspCredentialRequest([
+                'username' => bin2hex(random_bytes(12)),
+                'password' => bin2hex(random_bytes(12)),
+            ]);
+        }
+    }
+}
+
+// Persist the pairs securely for retries. Record payment only after collecting it.
+$invoice = $orders->checkout(
+    $orderId,
+    new StaticCheckoutRequest([
+        'gateway' => 'manual',
+        'status' => 'paid',
+        'expectedTotal' => $quote->getTotal(),
+        'passwordMode' => PasswordModeEnum::UNIQUE,
+        'credentials' => $pairs,
+    ]),
+    idempotencyKey: $checkoutKey,
+);
+```
+
+Supply one pair per IP in reservation order. Each value must contain exactly 24 lowercase hexadecimal characters. Usernames must be unique. For `PasswordModeEnum::SHARED`, generate one password before the loop and reuse it in each pair. A retry must use the original pairs and idempotency key. Omit credentials from quotes, renewals and logs.
+
 ## Renew selected endpoints
 
 Read the available term IDs and the renewable endpoints from `getRental()`. The quotation and charge should use the same endpoint IDs, term and payment settings.
@@ -134,3 +177,16 @@ if (202 === $result->statusCode) {
 ```
 
 HTTP 200 confirms synchronous rotation. HTTP 202 queues a supplier request. Poll `getEndpoint()` until the status is `succeeded` and read the credentials again. A `failed` status ends the attempt. With `unknown`, the supplier result is still being reconciled. Omitting `endpointId` requests rotation for the order. If a provider cannot rotate ISP credentials, the API returns HTTP 400 with code `unsupported_operation`.
+
+To assign a specific password, use an administrator API key and check that the endpoint advertises `set_password`. Pass the endpoint ID and a unique idempotency key. The username stays the same. Save the password securely before sending the request and reuse it with the same key for retries.
+
+```php
+use ProxyRequest\Dto\StaticPasswordResetRequest;
+
+$result = $orders->resetProxyPasswordWithResponse(
+    $orderId,
+    endpointId: $endpointId,
+    idempotencyKey: $_ENV['STATIC_ROTATION_KEY'],
+    staticPasswordResetRequest: new StaticPasswordResetRequest(['password' => $newPassword]),
+);
+```

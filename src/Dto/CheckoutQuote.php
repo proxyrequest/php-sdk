@@ -57,6 +57,7 @@ class CheckoutQuote extends \ProxyRequest\Support\AdditionalProperties implement
      * @var string[]
      */
     protected static $openAPITypes = [
+        'supportsExplicitCredentials' => 'bool',
         'total' => 'int',
         'currency' => 'string',
         'groups' => '\ProxyRequest\Dto\PurchaseGroup[]'
@@ -70,6 +71,7 @@ class CheckoutQuote extends \ProxyRequest\Support\AdditionalProperties implement
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'supportsExplicitCredentials' => null,
         'total' => null,
         'currency' => null,
         'groups' => null
@@ -81,6 +83,7 @@ class CheckoutQuote extends \ProxyRequest\Support\AdditionalProperties implement
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'supportsExplicitCredentials' => false,
         'total' => false,
         'currency' => false,
         'groups' => false
@@ -172,6 +175,7 @@ class CheckoutQuote extends \ProxyRequest\Support\AdditionalProperties implement
      * @var string[]
      */
     protected static $attributeMap = [
+        'supportsExplicitCredentials' => 'supports_explicit_credentials',
         'total' => 'total',
         'currency' => 'currency',
         'groups' => 'groups'
@@ -183,6 +187,7 @@ class CheckoutQuote extends \ProxyRequest\Support\AdditionalProperties implement
      * @var string[]
      */
     protected static $setters = [
+        'supportsExplicitCredentials' => 'setSupportsExplicitCredentials',
         'total' => 'setTotal',
         'currency' => 'setCurrency',
         'groups' => 'setGroups'
@@ -194,6 +199,7 @@ class CheckoutQuote extends \ProxyRequest\Support\AdditionalProperties implement
      * @var string[]
      */
     protected static $getters = [
+        'supportsExplicitCredentials' => 'getSupportsExplicitCredentials',
         'total' => 'getTotal',
         'currency' => 'getCurrency',
         'groups' => 'getGroups'
@@ -256,6 +262,7 @@ class CheckoutQuote extends \ProxyRequest\Support\AdditionalProperties implement
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('supportsExplicitCredentials', $data ?? [], null);
         $this->setIfExists('total', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('groups', $data ?? [], null);
@@ -315,6 +322,33 @@ class CheckoutQuote extends \ProxyRequest\Support\AdditionalProperties implement
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets supportsExplicitCredentials
+     *
+     * @return bool|null
+     */
+    public function getSupportsExplicitCredentials()
+    {
+        return $this->container['supportsExplicitCredentials'];
+    }
+
+    /**
+     * Sets supportsExplicitCredentials
+     *
+     * @param bool|null $supportsExplicitCredentials This administrator key may supply one username and password per IP at paid checkout.
+     *
+     * @return self
+     */
+    public function setSupportsExplicitCredentials($supportsExplicitCredentials)
+    {
+        if (is_null($supportsExplicitCredentials)) {
+            throw new \InvalidArgumentException('non-nullable supportsExplicitCredentials cannot be null');
+        }
+        $this->container['supportsExplicitCredentials'] = $supportsExplicitCredentials;
+
+        return $this;
+    }
 
     /**
      * Gets total

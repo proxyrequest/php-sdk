@@ -326,7 +326,7 @@ foreach ($schema['paths'] as $path => $pathItem) {
         $media = $bodyRaw['content']['application/json'] ?? (\is_array($bodyRaw['content'] ?? null) ? reset($bodyRaw['content']) : []);
         $bodySchema = $media['schema'] ?? [];
         $bodyType = typeOf($bodySchema, $publicBySource);
-        $bodyName = lcfirst($bodyType);
+        $bodyName = 'StaticCheckoutQuoteRequest' === $bodyType ? 'staticCheckoutRequest' : lcfirst($bodyType);
         $body = !isset($operation['requestBody']) ? null : ['name' => $bodyName, 'required' => true === ($bodyRaw['required'] ?? false), 'type' => $bodyType, 'description' => clean($bodyRaw['description'] ?? '')];
 
         $exampleArguments = [];

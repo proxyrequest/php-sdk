@@ -4,21 +4,21 @@
         "id": "php",
         "label": "PHP",
         "language": "PHP",
-        "version": "4.6.0",
+        "version": "4.7.0",
         "package": "proxyrequest/php-sdk",
         "runtime": "64-bit PHP 8.5 or later",
         "install": "composer require proxyrequest/php-sdk",
         "openapi": {
-            "commit": "9e507e9367556dd5e88b8d55c19564265fef50fb",
+            "commit": "677519cf651a3514c1f0c764817a94900696afca",
             "excludedOperations": [
                 "sessions_destroy",
                 "sessions_list"
             ],
             "repository": "papaproxy/api",
-            "sha256": "66ffbfb8fccac26401708135c2cc17bc34d166546b9bea00b81e191ced6baa2d",
+            "sha256": "9696638ac34c80739aaab3e1a56e44731542ddf4f92caafd40661dc08f5006e7",
             "source": "openapi.yml",
             "operations": 126,
-            "schemas": 243
+            "schemas": 246
         }
     },
     "setup": [
@@ -10489,10 +10489,10 @@
                     "body": {
                         "name": "staticCheckoutRequest",
                         "required": true,
-                        "type": "StaticCheckoutRequest",
+                        "type": "StaticCheckoutQuoteRequest",
                         "description": "",
                         "modelRefs": [
-                            "StaticCheckoutRequest"
+                            "StaticCheckoutQuoteRequest"
                         ]
                     },
                     "returns": {
@@ -10564,46 +10564,46 @@
                     ],
                     "example": {
                         "language": "php",
-                        "code": "$result = $client->orders()->quoteCheckout(\n    id: '550e8400-e29b-41d4-a716-446655440000',\n    staticCheckoutRequest: new Dto\\StaticCheckoutRequest([\n        'gateway' => 'revolut',\n    ]),\n);"
+                        "code": "$result = $client->orders()->quoteCheckout(\n    id: '550e8400-e29b-41d4-a716-446655440000',\n    staticCheckoutRequest: new Dto\\StaticCheckoutQuoteRequest([\n        'gateway' => 'revolut',\n    ]),\n);"
                     }
                 },
                 {
                     "operationId": "orders_proxy_password_reset_create",
                     "name": "resetProxyPassword",
                     "summary": "Rotate the password for a static rental order",
-                    "description": "Rotate all supported credentials in the order, or select the shared credential group of one endpoint. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new credentials after success.",
+                    "description": "Rotate all supported credentials in the order, or select the shared credential group of one endpoint. An active superuser API key may supply a generated 24-character lowercase hexadecimal password for one eligible, independently provisioned ProxyVenture endpoint with an Idempotency-Key header. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new credentials after success.",
                     "httpMethod": "POST",
                     "path": "/orders/{id}/proxy-password/reset",
                     "signatures": [
                         {
                             "label": "Sync",
-                            "signature": "$client->orders()->resetProxyPassword($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)"
+                            "signature": "$client->orders()->resetProxyPassword($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)"
                         }
                     ],
                     "variants": [
                         {
                             "name": "resetProxyPasswordWithResponse",
-                            "signature": "$client->orders()->resetProxyPasswordWithResponse($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null): \\ProxyRequest\\ApiResponse",
+                            "signature": "$client->orders()->resetProxyPasswordWithResponse($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null): \\ProxyRequest\\ApiResponse",
                             "description": "Returns an ApiResponse with decoded data and HTTP metadata."
                         },
                         {
                             "name": "resetProxyPasswordWithHttpInfo",
-                            "signature": "$client->orders()->resetProxyPasswordWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)",
+                            "signature": "$client->orders()->resetProxyPasswordWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)",
                             "description": "Returns the OpenAPI Generator response tuple."
                         },
                         {
                             "name": "resetProxyPasswordAsync",
-                            "signature": "$client->orders()->resetProxyPasswordAsync($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)",
+                            "signature": "$client->orders()->resetProxyPasswordAsync($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)",
                             "description": "Returns a Guzzle promise for the decoded result."
                         },
                         {
                             "name": "resetProxyPasswordAsyncWithHttpInfo",
-                            "signature": "$client->orders()->resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)",
+                            "signature": "$client->orders()->resetProxyPasswordAsyncWithHttpInfo($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)",
                             "description": "Returns a Guzzle promise for the response tuple."
                         },
                         {
                             "name": "resetProxyPasswordRequest",
-                            "signature": "$client->orders()->resetProxyPasswordRequest($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null)",
+                            "signature": "$client->orders()->resetProxyPasswordRequest($id, $acceptLanguage = null, string $contentType = self::contentTypes['resetProxyPassword'][0], $impersonateUserId = null, $endpointId = null, $idempotencyKey = null, $staticPasswordResetRequest = null)",
                             "description": "Builds the PSR-7 request without sending it."
                         }
                     ],
@@ -10653,7 +10653,15 @@
                             "modelRefs": []
                         }
                     ],
-                    "body": null,
+                    "body": {
+                        "name": "staticPasswordResetRequest",
+                        "required": false,
+                        "type": "StaticPasswordResetRequest",
+                        "description": "",
+                        "modelRefs": [
+                            "StaticPasswordResetRequest"
+                        ]
+                    },
                     "returns": {
                         "type": "ProxyPasswordResetResponse",
                         "description": "The operation completed successfully.",
@@ -10723,7 +10731,7 @@
                     ],
                     "example": {
                         "language": "php",
-                        "code": "$result = $client->orders()->resetProxyPassword(\n    id: '550e8400-e29b-41d4-a716-446655440000',\n);"
+                        "code": "$result = $client->orders()->resetProxyPassword(\n    id: '550e8400-e29b-41d4-a716-446655440000',\n    staticPasswordResetRequest: new Dto\\StaticPasswordResetRequest([]),\n);"
                     }
                 },
                 {
@@ -21014,6 +21022,16 @@
             "description": "",
             "fields": [
                 {
+                    "name": "supportsExplicitCredentials",
+                    "wireName": "supportsExplicitCredentials",
+                    "type": "bool",
+                    "required": false,
+                    "default": null,
+                    "description": "This administrator key may supply one username and password per IP at paid checkout.",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
                     "name": "total",
                     "wireName": "total",
                     "type": "int",
@@ -25203,6 +25221,33 @@
                     "modelRefs": [
                         "IspCartReservedLine"
                     ]
+                }
+            ]
+        },
+        {
+            "name": "IspCredentialRequest",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "username",
+                    "wireName": "username",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "password",
+                    "wireName": "password",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": []
                 }
             ]
         },
@@ -33133,6 +33178,141 @@
             "fields": []
         },
         {
+            "name": "StaticCheckoutQuoteRequest",
+            "kind": "class",
+            "description": "Invoice transport validation with an explicitly composed application command.",
+            "fields": [
+                {
+                    "name": "countryCode",
+                    "wireName": "countryCode",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "companyVatNumber",
+                    "wireName": "companyVatNumber",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "companyName",
+                    "wireName": "companyName",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "companyRegistrationNumber",
+                    "wireName": "companyRegistrationNumber",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "gateway",
+                    "wireName": "gateway",
+                    "type": "InvoiceCreateRequestGatewayEnum",
+                    "required": true,
+                    "default": null,
+                    "description": "|",
+                    "enum": null,
+                    "modelRefs": [
+                        "InvoiceCreateRequestGatewayEnum"
+                    ]
+                },
+                {
+                    "name": "cryptoCurrency",
+                    "wireName": "cryptoCurrency",
+                    "type": "CryptoCurrencyEnum",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": [
+                        "CryptoCurrencyEnum"
+                    ]
+                },
+                {
+                    "name": "paymentCurrency",
+                    "wireName": "paymentCurrency",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "couponCode",
+                    "wireName": "couponCode",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "status",
+                    "wireName": "status",
+                    "type": "InvoiceCreateRequestStatusEnum",
+                    "required": false,
+                    "default": null,
+                    "description": "For payment only. Paid requires the Manual gateway and administrator authorization. * `pending` - pending * `paid` - paid",
+                    "enum": null,
+                    "modelRefs": [
+                        "InvoiceCreateRequestStatusEnum"
+                    ]
+                },
+                {
+                    "name": "expectedTotal",
+                    "wireName": "expectedTotal",
+                    "type": "int",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "idempotencyKey",
+                    "wireName": "idempotencyKey",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                },
+                {
+                    "name": "passwordMode",
+                    "wireName": "passwordMode",
+                    "type": "PasswordModeEnum",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": [
+                        "PasswordModeEnum"
+                    ]
+                }
+            ]
+        },
+        {
             "name": "StaticCheckoutRequest",
             "kind": "class",
             "description": "Invoice transport validation with an explicitly composed application command.",
@@ -33263,6 +33443,18 @@
                     "enum": null,
                     "modelRefs": [
                         "PasswordModeEnum"
+                    ]
+                },
+                {
+                    "name": "credentials",
+                    "wireName": "credentials",
+                    "type": "[IspCredentialRequest[]](IspCredentialRequest.md)",
+                    "required": false,
+                    "default": null,
+                    "description": "Administrator API key only, for paid manual ISP checkout with independent credentials. Supply one unique username per IP in reservation orders/line order. Passwords must match password_mode. Both fields are 24 lowercase hex characters.",
+                    "enum": null,
+                    "modelRefs": [
+                        "IspCredentialRequest"
                     ]
                 }
             ]
@@ -33428,6 +33620,23 @@
                 {
                     "name": "detail",
                     "wireName": "detail",
+                    "type": "string",
+                    "required": true,
+                    "default": null,
+                    "description": "| [optional]",
+                    "enum": null,
+                    "modelRefs": []
+                }
+            ]
+        },
+        {
+            "name": "StaticPasswordResetRequest",
+            "kind": "class",
+            "description": "",
+            "fields": [
+                {
+                    "name": "password",
+                    "wireName": "password",
                     "type": "string",
                     "required": true,
                     "default": null,
